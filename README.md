@@ -4,7 +4,7 @@ Carte web interactive. Elle montre la température horaire de l'eau sur 22 tron�
 
 **Voir la carte en ligne : https://jauresmas.github.io/carte-temperature/**
 
-![La carte le 2 janvier 2025 à 08 h : cinq torrents d'altitude sous 1 °C, le Réfrei suivi dans le panneau de droite](docs/apercu.png)
+![Les 55 heures défilent : les cours d'eau changent de couleur, les torrents d'altitude passent sous 1 °C la nuit du 1er au 2 janvier ; à droite, la courbe du Réfrei et sa marge d'incertitude](docs/animation.gif)
 
 > **Données modélisées.** Les températures du jeu d'origine n'étaient pas vraisemblables pour un mois de janvier. Elles ont été remplacées par une estimation tirée de la température de l'air et calée sur deux stations de mesure réelles (voir « Températures : contrôle et estimation »). Ce sont des ordres de grandeur, pas des mesures.
 
@@ -12,7 +12,7 @@ Carte web interactive. Elle montre la température horaire de l'eau sur 22 tron�
 
 - **18 capteurs, 22 tronçons, 5 bassins versants** : Roya amont, Roya médiane, Roya aval, Bévéra, Caréi et côtiers.
 - **Seuil de 1 °C** : sous ce seuil, de la glace peut se former. Le tronçon passe en tirets, son bassin se teinte de bleu et la frise temporelle marque les épisodes.
-- **Températures estimées** à partir de la température de l'air (réanalyse ERA5), calées sur deux stations Hub'Eau. Écart quadratique moyen : 1,3 et 1,4 °C.
+- **Températures estimées** à partir de la température de l'air (réanalyse ERA5), calées sur deux stations Hub'Eau. Écart quadratique moyen : 1,3 et 1,4 °C, affiché sur la courbe comme marge d'incertitude.
 - **Aucune compilation** : un seul fichier HTML, MapLibre GL JS et les fonds de l'IGN. Les données sont dans le dépôt.
 - **Projet QGIS fourni**, avec le contrôleur temporel réglé heure par heure.
 
@@ -57,6 +57,7 @@ L'adresse garde l'heure et le cours d'eau affichés, par exemple `index.html#h=2
 | `data/origine/` | les valeurs d'origine, non retenues |
 | `data/sources_ign/` | extraction brute du service WFS de l'IGN (bassins versants de l'emprise) |
 | `scripts/modele_temperature_eau.py` | recalcule le modèle à partir de `data/references/` et vérifie les 990 valeurs publiées |
+| `docs/` | animation du README et image d'aperçu affichée quand on partage le lien |
 | `qgis/carte_temperature_roya.qgz` | projet QGIS (chemins relatifs) |
 | `qgis/ajouter_temperatures_modelisees.py` | script PyQGIS : ajoute les couches horaires au projet, avec le contrôleur temporel et la même échelle de bleus que la carte |
 | `DESIGN.md`, `PRODUCT.md` | système graphique de la carte et intentions du produit (en anglais) |
@@ -95,6 +96,8 @@ T_eau = 2,273 + 0,5 × T_air lissée sur 48 h + 0,12 × (T_air lissée sur 4 h �
 ```
 
 avec 2 h de retard et un plancher à 0 °C. Les coefficients sont calés sur les deux stations : écart quadratique moyen de 1,3 °C à Coaraze et de 1,4 °C à Moulinet, avec un cycle jour/nuit d'environ 1 °C, comme dans les mesures.
+
+**Incertitude.** La carte trace une marge de ±1,4 °C autour de la courbe du cours d'eau suivi, et l'infobulle de la courbe l'indique avec chaque valeur. Cette marge est du même ordre que l'écart au seuil : une heure affichée sous 1 °C est probable, pas certaine.
 
 **Résultat.** De 0,1 à 5,6 °C sur les 55 heures. Les torrents d'altitude (Réfrei, Levensa, Bieugne, Bendola, Caïros, vers 1 800 à 2 000 m) restent autour de 1 °C et passent sous 1 °C la nuit, surtout dans la nuit du 1er au 2 janvier. La Bévéra et les côtiers mentonnais restent entre 4 et 5,5 °C.
 

@@ -6,6 +6,18 @@
 <title>Températures des cours d'eau · Roya</title>
 <meta name="description" content="Carte interactive des températures horaires de 22 tronçons de cours d'eau des bassins de la Roya, de la Bévéra et des côtiers mentonnais, du 1er au 3 janvier 2025 (valeurs modélisées à partir de la température de l'air, calées sur les stations Hub'Eau).">
 <meta name="theme-color" content="#0b2e59">
+<link rel="canonical" href="https://jauresmas.github.io/carte-temperature/">
+<!-- aperçu lors du partage du lien (LinkedIn, WhatsApp, Slack, X…) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://jauresmas.github.io/carte-temperature/">
+<meta property="og:title" content="Températures des cours d'eau · Roya, Bévéra, côtiers mentonnais">
+<meta property="og:description" content="Carte interactive heure par heure du 1er au 3 janvier 2025 : 22 tronçons, 18 capteurs, 5 bassins versants. Valeurs modélisées à partir de la température de l'air, seuil de 1 °C (eau proche du gel).">
+<meta property="og:image" content="https://jauresmas.github.io/carte-temperature/docs/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Carte des cours d'eau de la Roya colorés selon la température de l'eau, avec la courbe horaire d'un torrent proche du gel">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://data.geopf.fr" crossorigin>
@@ -437,7 +449,7 @@ figcaption span{font-weight:400;color:var(--ink-3)}
     <figure>
       <figcaption>Sur 55 heures <span id="f-cap">valeurs horaires modélisées</span></figcaption>
       <div class="chart" id="chart"><svg id="chart-svg" height="176" role="img" aria-label="Courbe de température du cours d'eau suivi"></svg><div class="ctip card" id="ctip"></div></div>
-      <div class="chart-keys"><span><i style="background:#0c1b2e;height:2px"></i>Cours d'eau suivi</span><span><i style="background:#dde3ea"></i>Étendue des 18 capteurs</span><span><i style="background:var(--cold-wash);border:1px solid var(--cold-line)"></i>Sous 1 °C (proche du gel)</span></div>
+      <div class="chart-keys"><span><i style="background:#0c1b2e;height:2px"></i>Cours d'eau suivi</span><span><i style="background:rgba(12,27,46,.09);border-block:1px solid rgba(12,27,46,.4)"></i><span id="k-err">Incertitude ±1,4 °C</span></span><span><i style="background:#dde3ea"></i>Étendue des 18 capteurs</span><span><i style="background:var(--cold-wash);border:1px solid var(--cold-line)"></i>Sous 1 °C</span></div>
     </figure>
     <dl class="f-stats" id="f-stats"></dl>
     <p class="f-hint">Cliquez un cours d'eau sur la carte ou dans la liste pour le suivre. Cliquez la courbe ou la frise pour changer d'heure. Raccourcis : espace (lecture), ← → (heure par heure).</p>
@@ -460,6 +472,7 @@ figcaption span{font-weight:400;color:var(--ink-3)}
     <li>Air : température horaire à 2 m de la réanalyse Open-Meteo (ERA5), du 20 décembre 2024 au 3 janvier 2025, au point et à l'altitude de chaque capteur (de 420 à 1 980 m).</li>
     <li>Eau : T<sub>eau</sub> = 2,27 + 0,5 × T<sub>air</sub> lissée sur 48 h + 0,12 × écart jour/nuit (lissage sur 4 h), avec 2 h de retard. L'eau liquide ne descend pas sous 0 °C : les valeurs sont bornées à 0 °C.</li>
     <li>Calage sur les deux stations Hub'Eau les plus proches qui ont mesuré en janvier : Paillon de Contes à Coaraze (janvier 2025, de 3,4 à 7,6 °C) et Bévéra à Moulinet (janvier 2024, de 1,4 à 5,8 °C). Écart quadratique moyen : 1,3 °C et 1,4 °C. Le cycle jour/nuit d'environ 1 °C est reproduit.</li>
+    <li>Incertitude : environ ±1,4 °C, tracée autour de la courbe du cours d'eau suivi. Une heure affichée sous 1 °C y est donc probable, pas certaine.</li>
     <li>Les valeurs d'origine restent disponibles dans <code>data/origine/</code>.</li>
   </ul>
   <h3>Correction et reprojection</h3>
@@ -492,7 +505,7 @@ figcaption span{font-weight:400;color:var(--ink-3)}
   </div>
 </div>
 
-<script src="data/donnees.js?v=4"></script>
+<script src="data/donnees.js?v=5"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 (() => {
@@ -501,6 +514,7 @@ const D = window.DONNEES;
 const T = D.times, N = T.length, SER = D.series, CPTS = D.capteurs;
 const RAMP = [[0,'#0b2a55'],[1.5,'#1b5299'],[3,'#3479c2'],[4.5,'#5f9bd8'],[6,'#8db8e6']];
 const SEUIL = (D.modele && D.modele.seuil_c) || 1;   /* eau proche du gel : formation de glace possible */
+const ERR = (D.modele && D.modele.erreur_type_c) || 1.4;   /* erreur type du modèle face aux stations Hub'Eau */
 const R0 = RAMP[0][0], R1 = RAMP[RAMP.length - 1][0];
 const STYLE_URL = 'https://data.geopf.fr/annexes/ressources/vectorTiles/styles/PLAN.IGN/gris.json';
 const WMTS = (layer, style, fmt) => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=${style}&TILEMATRIXSET=PM&FORMAT=${fmt}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
@@ -797,6 +811,10 @@ function drawChart(){
   g += `<text x="${m.l}" y="${H - 5}">${dayTxt(0)}</text>`;
   const band = NET.map((n, i) => `${X(i)},${Y(n.max)}`).join(' ') + ' ' + NET.map((n, i) => `${X(i)},${Y(n.min)}`).reverse().join(' ');
   g += `<polygon points="${band}" fill="#dde3ea" opacity=".85"/>`;
+  /* incertitude du modèle : ±ERR autour du cours d'eau suivi, plancher à 0 °C */
+  const hi = o.s.map((v, i) => `${X(i)},${Y(Math.min(yMax, v + ERR))}`), lo = o.s.map((v, i) => `${X(i)},${Y(Math.max(0, v - ERR))}`);
+  g += `<polygon points="${hi.join(' ')} ${lo.slice().reverse().join(' ')}" fill="#0c1b2e" fill-opacity=".09"/>`;
+  g += `<polyline points="${hi.join(' ')}" fill="none" stroke="#0c1b2e" stroke-opacity=".4" stroke-width="1"/><polyline points="${lo.join(' ')}" fill="none" stroke="#0c1b2e" stroke-opacity=".4" stroke-width="1"/>`;
   g += `<polyline points="${o.s.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="#0c1b2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
   g += `<line id="c-cur" y1="${m.t}" y2="${H - m.b}" stroke="#0c1b2e" stroke-width="1"/><line id="c-hov" y1="${m.t}" y2="${H - m.b}" stroke="#8d99a6" stroke-width="1" opacity="0"/><circle id="c-dot" r="5" stroke="#fff" stroke-width="2"/>`;
   g += `<rect id="c-hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent" style="cursor:pointer"/>`;
@@ -805,12 +823,13 @@ function drawChart(){
   const idx = e => { const r = svg.getBoundingClientRect(); return Math.max(0, Math.min(N - 1, Math.floor((e.clientX - r.left - m.l) / bw))); };
   hit.addEventListener('pointermove', e => { const i = idx(e), v = o.s[i], n = NET[i], hv = svg.querySelector('#c-hov');
     hv.setAttribute('x1', X(i)); hv.setAttribute('x2', X(i)); hv.setAttribute('opacity', 1);
-    ctip.innerHTML = `<strong>${shortTxt(i)}</strong><div class="t-row"><span>${o.name}</span><strong>${fmt(v)} °C</strong></div><div class="t-row"><span>Réseau</span><span>${fmt(n.min)} → ${fmt(n.max)} °C</span></div>`;
+    ctip.innerHTML = `<strong>${shortTxt(i)}</strong><div class="t-row"><span>${o.name}</span><strong>${fmt(v)} ± ${fmt(ERR)} °C</strong></div><div class="t-row"><span>Réseau</span><span>${fmt(n.min)} → ${fmt(n.max)} °C</span></div>`;
     const x = X(i); ctip.style.left = `${x > W / 2 ? x - ctip.offsetWidth - 10 : x + 10}px`; ctip.style.top = '4px'; ctip.classList.add('on'); });
   hit.addEventListener('pointerleave', () => { ctip.classList.remove('on'); svg.querySelector('#c-hov').setAttribute('opacity', 0); });
   hit.addEventListener('click', e => { pause(); setTime(idx(e)); });
   updateChartCursor();
 }
+$('#k-err').textContent = `Incertitude ±${fmt(ERR)} °C`;
 function updateChartCursor(){ if (!CH) return; const o = C[S.sel], v = o.s[S.i], x = CH.X(S.i);
   const c = svg.querySelector('#c-cur'), d = svg.querySelector('#c-dot'); if (!c) return;
   c.setAttribute('x1', x); c.setAttribute('x2', x); d.setAttribute('cx', x); d.setAttribute('cy', CH.Y(v)); d.setAttribute('fill', tcol(v)); }

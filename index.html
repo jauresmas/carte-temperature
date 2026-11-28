@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Températures des cours d'eau · Roya</title>
-<meta name="description" content="Carte interactive des températures horaires de 22 tronçons de cours d'eau des bassins de la Roya, de la Bévéra et des côtiers mentonnais, du 1er au 3 janvier 2025 (valeurs modélisées à partir de la température de l'air, calées sur les stations Hub'Eau).">
+<title>Températures des cours d'eau · Roya 2023</title>
+<meta name="description" content="Carte interactive des températures de l'eau de 22 tronçons de cours d'eau des bassins de la Roya, de la Bévéra et des côtiers mentonnais, jour par jour et heure par heure sur l'année 2023. Seuils de 1 °C (eau proche du gel) et de 19 °C (stress thermique). Valeurs modélisées à partir de la température de l'air, comparées aux stations Hub'Eau.">
 <meta name="theme-color" content="#0b2e59">
 <link rel="canonical" href="https://jauresmas.github.io/carte-temperature/">
 <!-- aperçu lors du partage du lien (LinkedIn, WhatsApp, Slack, X…) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://jauresmas.github.io/carte-temperature/">
-<meta property="og:title" content="Températures des cours d'eau · Roya, Bévéra, côtiers mentonnais">
-<meta property="og:description" content="Carte interactive heure par heure du 1er au 3 janvier 2025 : 22 tronçons, 18 capteurs, 5 bassins versants. Valeurs modélisées à partir de la température de l'air, seuil de 1 °C (eau proche du gel).">
+<meta property="og:title" content="Températures des cours d'eau en 2023 · Roya, Bévéra, côtiers mentonnais">
+<meta property="og:description" content="Une année jour par jour et heure par heure : 22 tronçons, 18 capteurs, 5 bassins versants. Jours sous 1 °C (eau proche du gel) et au-dessus de 19 °C (stress thermique). Valeurs modélisées à partir de la température de l'air, comparées à deux stations de mesure.">
 <meta property="og:image" content="https://jauresmas.github.io/carte-temperature/docs/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Carte des cours d'eau de la Roya colorés selon la température de l'eau, avec la courbe horaire d'un torrent proche du gel">
+<meta property="og:image:alt" content="Carte des cours d'eau de la Roya colorés du bleu au rouge selon la température de l'eau, avec la frise de l'année 2023">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,8 +30,9 @@
   --ground:#eef1f5; --surface:#ffffff; --seam:#d6dce4; --seam-2:#b8c2ce; --grid:#e6eaef;
   --ink:#0c1b2e; --ink-2:#3f4d5c; --ink-3:#5c6876;
   --cold-wash:#e4eefb; --cold-ink:#123f7a; --cold-line:#9fc0ea;
+  --warm-wash:#fbebe3; --warm-ink:#8f2a12; --warm-line:#ebb59e;
+  --mes:#2a78d6;
   --focus:#2a78d6; --hover:#f4f7fb; --sel:#e9f0f9;
-  --t-0:#0b2a55; --t-1:#1b5299; --t-2:#3479c2; --t-3:#5f9bd8; --t-4:#8db8e6;
   --r:4px;
   --font:"Source Sans 3","Source Sans Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
@@ -56,7 +57,7 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .brand p{margin:1px 0 0;font-size:13px;color:var(--band-ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stamp{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .stamp-k{font-size:14px;color:var(--band-ink-2)}
-.stamp-v{position:relative;display:inline-block;overflow:hidden;height:40px;line-height:40px;font-size:32px;font-weight:600;letter-spacing:-.016em;font-variant-numeric:tabular-nums}
+.stamp-v{position:relative;display:inline-block;overflow:hidden;height:40px;line-height:40px;font-size:30px;font-weight:600;letter-spacing:-.016em;font-variant-numeric:tabular-nums}
 .stamp-v span{display:block;white-space:nowrap}
 .stamp-v span.out{position:absolute;left:0;top:0}
 .band-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px}
@@ -73,40 +74,43 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .mapwrap{grid-area:map;position:relative;min-height:0;background:#e9ebe8;overflow:hidden}
 @media (min-width:861px){html,body{overflow:hidden}}
 #map{position:absolute;inset:0}
-.timeline{grid-area:time;background:var(--surface);border-top:1px solid var(--seam);padding:12px 18px 10px;container-type:inline-size}
+.timeline{grid-area:time;background:var(--surface);border-top:1px solid var(--seam);padding:12px 18px 12px;container-type:inline-size}
 @container (max-width:700px){.tl-mean{display:none}}
-@container (max-width:540px){.tl-row{flex-wrap:wrap}.speed{order:5;width:100%;margin:10px 0 0}.speed button{flex:1;padding:0 8px}}
+@container (max-width:540px){.tl-row{flex-wrap:wrap}.speed{order:5;width:100%;margin:10px 0 0}.speed button{flex:1;padding:0 8px}.tl-cap .tl-what{display:none}}
 .followed{grid-area:followed;background:var(--surface);border-left:1px solid var(--seam);overflow:auto;padding:18px 18px 22px}
 
 /* ---------- colonne bassins ---------- */
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px}
 .sec-h h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.003em}
-.sec-h span{font-size:13px;color:var(--ink-3)}
-.net{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;background:var(--surface);border:1px solid var(--seam);border-radius:var(--r);margin-bottom:20px}
+.sec-h span{font-size:13px;color:var(--ink-3);white-space:nowrap}
+.net{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border:1px solid var(--seam);border-radius:var(--r) var(--r) 0 0;margin:0}
+.net2{grid-template-columns:repeat(2,minmax(0,1fr));border-top:0;border-radius:0 0 var(--r) var(--r);margin-bottom:20px}
 .net div{padding:9px 10px 8px;min-width:0}
 .net div+div{border-left:1px solid var(--seam)}
-.net dt{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.net dt{font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .net dd{margin:1px 0 0;font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em;white-space:nowrap}
-.net dd small{font-size:12px;font-weight:500;color:var(--ink-3);margin-left:1px}
+.net dd small{font-size:12px;font-weight:500;color:var(--ink-3);margin-left:2px}
+.net dd.on-c{color:var(--cold-ink)}.net dd.on-w{color:var(--warm-ink)}
 .net .who{display:block;font-size:12px;line-height:1.2;min-height:2.4em;margin-top:2px;color:var(--ink-3)}
-.colhead{display:grid;grid-template-columns:22px minmax(0,1fr) 62px 54px;padding:8px 1px 6px;font-size:12px;color:var(--ink-3);position:sticky;top:-16px;background:var(--ground);z-index:1}
+.net2 .who{min-height:0}
+.colhead{display:grid;grid-template-columns:22px minmax(0,1fr) 46px 42px 46px;padding:8px 1px 6px;font-size:12px;color:var(--ink-3);position:sticky;top:-16px;background:var(--ground);z-index:1}
 .colhead span:nth-child(2){padding-left:8px}
 .colhead span:nth-child(n+3){text-align:right}
-.colhead span:nth-child(4){padding-right:10px}
+.colhead span:nth-child(5){padding-right:10px}
 .basin{position:relative;background:var(--surface);border:1px solid var(--seam);border-radius:0;transition:outline-color .2s;outline:1px solid transparent;outline-offset:-1px}
 .basin+.basin{border-top:0}
 .basin:first-child{border-radius:var(--r) var(--r) 0 0}.basin:last-child{border-radius:0 0 var(--r) var(--r)}
 .basin.is-hover{outline-color:var(--seam-2);z-index:1}
 .b-fig{display:inline-flex;align-items:baseline;gap:4px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .b-fig small{font-size:12px;font-weight:400;color:var(--ink-3)}
-.b-fig.neg{color:var(--cold-ink)}
 .basin-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;width:100%;padding:9px 10px 2px;background:none;border:0;text-align:left;cursor:pointer;border-radius:var(--r) var(--r) 0 0}
 .basin-head:hover .b-name{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.b-name{font-size:15px;font-weight:700}
+.b-name{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .b-sub{margin:0;padding:0 10px 6px;font-size:12px;color:var(--ink-3);line-height:1.3}
 .state{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px 0 6px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;border:1px solid var(--seam);color:var(--ink-2);background:var(--surface)}
 .state svg{width:14px;height:14px;stroke-width:2}
 .state.gel{background:var(--cold-wash);border-color:var(--cold-line);color:var(--cold-ink)}
+.state.chaud{background:var(--warm-wash);border-color:var(--warm-line);color:var(--warm-ink)}
 .rows{width:100%;border-collapse:collapse;margin-bottom:4px}
 .rows tr{cursor:pointer}
 .rows td{padding:0;height:27px;font-size:14px;border-top:1px solid var(--grid)}
@@ -120,22 +124,23 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .r-name{display:flex;align-items:baseline;gap:6px;min-width:0;padding-left:8px}
 .r-name b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r-name small{font-size:12px;color:var(--ink-3);white-space:nowrap}
-.r-val{width:62px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.r-val.neg{color:var(--cold-ink)}
-.r-h{width:54px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-3);font-size:13px}
-.r-h.on{color:var(--cold-ink);font-weight:600}
+.r-val{width:46px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.r-val.neg{color:var(--cold-ink)}.r-val.hot{color:var(--warm-ink)}
+.r-c,.r-w{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-3);font-size:13px}
+.r-c{width:42px}.r-w{width:56px}
+.r-c.on{color:var(--cold-ink);font-weight:600}.r-w.on{color:var(--warm-ink);font-weight:600}
+.r-c.z,.r-w.z{color:var(--seam-2)}
 .note{font-size:12px;color:var(--ink-3);margin:14px 2px 0;line-height:1.45}
 
 /* ---------- surcouches carte ---------- */
 .card{background:var(--surface);border:1px solid var(--seam);border-radius:var(--r);box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px -6px rgba(0,0,0,.16)}
-.legend{position:absolute;right:12px;bottom:12px;z-index:2;width:286px;padding:10px 12px 10px}
+.legend{position:absolute;right:12px;bottom:12px;z-index:2;width:292px;padding:10px 12px 10px}
 .legend h3{margin:0 0 6px;font-size:13px;font-weight:700}
-.ramp{position:relative;height:12px;border-radius:2px;background:linear-gradient(90deg,var(--t-0),var(--t-1) 25%,var(--t-2) 50%,var(--t-3) 75%,var(--t-4))}
-.ramp-zero{position:absolute;left:16.667%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
+.ramp{position:relative;height:12px;border-radius:2px}
+.ramp-thr{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink)}
 .ramp-ticks{position:relative;height:16px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .ramp-ticks span{position:absolute;top:2px;transform:translateX(-50%)}
-.ramp-ticks .tk-seuil{color:var(--cold-ink);font-weight:600}
-.ramp-ticks span:first-child{transform:none}.ramp-ticks span:last-child{transform:translateX(-100%)}
+.ramp-ticks .tk-c{color:var(--cold-ink);font-weight:600}.ramp-ticks .tk-w{color:var(--warm-ink);font-weight:600}
 .range{position:relative;height:16px;margin-top:4px}
 .range i{position:absolute;top:6px;height:4px;border-radius:2px;background:var(--ink);transition:left .35s var(--ease),width .35s var(--ease)}
 .range i::before,.range i::after{content:"";position:absolute;top:-4px;width:2px;height:12px;background:var(--ink);border-radius:1px}
@@ -164,7 +169,7 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .ctrl-col button+button{border-top:0}
 .ctrl-col button:first-child{border-radius:var(--r) var(--r) 0 0}.ctrl-col button:last-child{border-radius:0 0 var(--r) var(--r)}
 .ctrl-col button:hover{background:var(--hover)}
-.tip{position:absolute;z-index:4;pointer-events:none;min-width:180px;max-width:260px;padding:8px 10px;font-size:13px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s var(--ease)}
+.tip{position:absolute;z-index:4;pointer-events:none;min-width:190px;max-width:280px;padding:8px 10px;font-size:13px;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s var(--ease)}
 .tip.on{opacity:1;transform:none}
 .tip b{display:block;font-size:14px}
 .tip .t-row{display:flex;justify-content:space-between;gap:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
@@ -175,7 +180,7 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .maplibregl-ctrl-bottom-left .maplibregl-ctrl{margin:0 0 8px 12px}
 .map-error{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:3;padding:8px 12px;font-size:13px;display:none}
 
-/* ---------- frise temporelle ---------- */
+/* ---------- frise de l'année ---------- */
 .tl-row{display:flex;align-items:center;gap:10px;min-width:0}
 .tbtn{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--seam);background:var(--surface);border-radius:var(--r);cursor:pointer;color:var(--ink);flex:none}
 .tbtn:hover{background:var(--hover)}
@@ -185,44 +190,53 @@ svg.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-wid
 .play svg{width:20px;height:20px}
 .play .ic-pause{display:none}.play[aria-pressed="true"] .ic-play{display:none}.play[aria-pressed="true"] .ic-pause{display:block}
 .svg-fill{fill:currentColor;stroke:none}
-.tl-time{font-size:17px;font-weight:600;letter-spacing:-.005em;font-variant-numeric:tabular-nums;margin-left:6px;white-space:nowrap;min-width:172px}
-.tl-mean{font-size:13px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-time{font-size:17px;font-weight:600;letter-spacing:-.005em;font-variant-numeric:tabular-nums;margin-left:6px;white-space:nowrap;min-width:168px}
+.tl-mean{font-size:13px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .speed{display:flex;gap:2px;padding:3px;margin-left:auto;background:var(--ground);border-radius:var(--r);flex:none}
 .speed button{height:28px;padding:0 10px;border:0;border-radius:3px;background:transparent;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .speed button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .speed button:not([aria-pressed="true"]):hover{background:var(--hover)}
-.track{position:relative;margin-top:38px;user-select:none;touch-action:none;cursor:pointer}
-.track:has(input:focus-visible) .strip{outline:2px solid var(--focus);outline-offset:3px}
+.tl-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:12px 0 5px;font-size:12px;color:var(--ink-3)}
+.tl-what{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tl-keys{display:flex;gap:12px;white-space:nowrap;margin-left:auto}
+.tl-keys span{display:inline-flex;align-items:center;gap:5px}
+.tl-keys i{display:inline-block;width:10px;height:10px;border-radius:1px}
+.track{position:relative;user-select:none;touch-action:none;cursor:pointer}
+.track:has(input:focus-visible) #strip{outline:2px solid var(--focus);outline-offset:3px}
 .track input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;pointer-events:none}
-.strip{display:grid;grid-template-columns:repeat(55,minmax(0,1fr));gap:1px;height:30px;border-radius:2px}
-.strip i{display:block;border-radius:1px}
-.strip i.day{box-shadow:-1px 0 0 0 var(--ink-2)}
-.frz{position:absolute;top:-17px;height:12px;border-top:2px solid var(--cold-ink);border-left:2px solid var(--cold-ink);border-right:2px solid var(--cold-ink);border-radius:2px 2px 0 0}
-.frz em{font-style:normal}
-.frz span{position:absolute;left:4px;top:-17px;font-size:12px;font-weight:600;color:var(--cold-ink);white-space:nowrap;display:flex;align-items:center;gap:4px}
-.frz svg{width:13px;height:13px;stroke-width:2}
-.marker{position:absolute;top:-5px;bottom:-5px;border:2px solid var(--ink);border-radius:3px;pointer-events:none;transition:left .22s var(--ease);outline:2px solid rgba(255,255,255,.9)}
-.hoverline{position:absolute;top:-2px;bottom:-2px;border:1px solid var(--ink-3);border-radius:2px;pointer-events:none;opacity:0}
-.axis{position:relative;height:24px;margin-top:4px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.axis span{position:absolute;top:4px;white-space:nowrap}
-.axis span.d{color:var(--ink);font-weight:600}
-.axis span.d::before{content:"";position:absolute;left:0;top:-8px;width:1px;height:6px;background:var(--ink-2)}
-.axis span.h::before{content:"";position:absolute;left:0;top:-8px;width:1px;height:4px;background:var(--seam-2)}
-.ttip{position:absolute;bottom:48px;transform:translateX(-50%);padding:6px 9px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:3}
+.track canvas{display:block;width:100%}
+#hist{height:22px}
+#strip{height:24px;margin-top:2px;border-radius:2px}
+.marker{position:absolute;top:-4px;bottom:-4px;border:2px solid var(--ink);border-radius:3px;pointer-events:none;transition:left .18s var(--ease);outline:2px solid rgba(255,255,255,.9);min-width:7px}
+.hoverline{position:absolute;top:-2px;bottom:-2px;border:1px solid var(--ink-3);border-radius:2px;pointer-events:none;opacity:0;min-width:3px}
+.axis{position:relative;height:22px;margin-top:3px;font-size:12px;color:var(--ink-3)}
+.axis span{position:absolute;top:5px;white-space:nowrap;padding-left:3px}
+.axis span::before{content:"";position:absolute;left:0;top:-6px;width:1px;height:14px;background:var(--seam-2)}
+.ttip{position:absolute;bottom:56px;transform:translateX(-50%);padding:6px 9px;font-size:12px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;z-index:3}
 .ttip.on{opacity:1}
+.hrs{display:flex;align-items:center;gap:8px;margin-top:6px}
+.h-all{height:28px;padding:0 10px;border:1px solid var(--seam);border-radius:var(--r);background:var(--surface);cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2);flex:none}
+.h-all[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.h-all:not([aria-pressed="true"]):hover{background:var(--hover)}
+.hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;flex:1;min-width:0}
+.hours button{height:28px;padding:0;border:0;border-radius:3px;background:var(--ground);cursor:pointer;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums;position:relative}
+.hours button:hover{background:#e2e7ee}
+.hours button[aria-pressed="true"]{background:var(--ink);color:#fff;font-weight:600}
+.h-utc{font-size:12px;color:var(--ink-3);flex:none}
 
 /* ---------- panneau cours d'eau suivi ---------- */
+.f-kind{margin:0 0 2px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
 .f-name{margin:0;font-size:26px;font-weight:700;letter-spacing:-.015em;line-height:1.1}
 .f-meta{margin:4px 0 0;font-size:13px;color:var(--ink-3)}
 .f-now{display:flex;align-items:flex-end;gap:12px;margin:16px 0 4px}
-.f-val{font-size:52px;line-height:.9;font-weight:600;letter-spacing:-.03em}
+.f-val{font-size:52px;line-height:.9;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
 .f-val small{font-size:20px;font-weight:500;letter-spacing:0;margin-left:3px;color:var(--ink-2)}
-.f-sw{width:10px;height:44px;border-radius:2px;margin-bottom:2px}
-.f-side{display:flex;flex-direction:column;gap:6px;padding-bottom:3px}
+.f-sw{width:10px;height:44px;border-radius:2px;margin-bottom:2px;flex:none}
+.f-side{display:flex;flex-direction:column;gap:6px;padding-bottom:3px;min-width:0}
 .f-delta{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 figure{margin:18px 0 0}
-figcaption{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;margin-bottom:6px}
-figcaption span{font-weight:400;color:var(--ink-3)}
+figcaption{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:600;margin-bottom:4px}
+figcaption span{font-weight:400;color:var(--ink-3);text-align:right}
 .chart{position:relative}
 .chart svg{display:block;width:100%;overflow:visible}
 .chart text{font:12px var(--font);fill:var(--ink-3);font-variant-numeric:tabular-nums}
@@ -233,18 +247,22 @@ figcaption span{font-weight:400;color:var(--ink-3)}
 .chart-keys{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12px;color:var(--ink-3)}
 .chart-keys span{display:inline-flex;align-items:center;gap:6px}
 .chart-keys i{display:inline-block;width:14px;height:8px;border-radius:1px}
-.f-stats{display:grid;grid-template-columns:1fr 1fr;margin:18px 0 0;border:1px solid var(--seam);border-radius:var(--r)}
-.f-stats div{padding:9px 11px}
+.chart-keys i.k-band{background:rgba(12,27,46,.09);border-block:1px solid rgba(12,27,46,.4)}
+.f-h{margin:20px 0 0;font-size:13px;font-weight:700}
+.f-stats{display:grid;grid-template-columns:1fr 1fr;margin:6px 0 0;border:1px solid var(--seam);border-radius:var(--r)}
+.f-stats div{padding:9px 11px;min-width:0}
 .f-stats div:nth-child(even){border-left:1px solid var(--seam)}
 .f-stats div:nth-child(n+3){border-top:1px solid var(--seam)}
 .f-stats dt{font-size:12px;color:var(--ink-3)}
 .f-stats dd{margin:1px 0 0;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
-.f-stats dd small{display:block;font-size:12px;font-weight:400;color:var(--ink-3)}
+.f-stats dd small{display:block;font-size:12px;font-weight:400;color:var(--ink-3);line-height:1.3;margin-top:1px}
+.f-stats dd em{font-style:normal;font-size:13px;font-weight:500;color:var(--ink-2)}
+.f-stats dd.c{color:var(--cold-ink)}.f-stats dd.w{color:var(--warm-ink)}
 .f-hint{margin:16px 0 0;font-size:13px;color:var(--ink-3);line-height:1.45}
 .followed.more::after{content:"";position:sticky;bottom:-16px;display:block;height:40px;margin-top:-40px;background:linear-gradient(rgba(255,255,255,0),var(--surface) 85%);pointer-events:none}
 
 /* ---------- méthode ---------- */
-#method{position:fixed;inset:calc(var(--band-h) + 8px) 12px auto auto;margin:0;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - var(--band-h) - 24px);overflow:auto;padding:18px 20px 20px;color:var(--ink);background:var(--surface);border:1px solid var(--seam);border-radius:var(--r);box-shadow:0 12px 40px -12px rgba(0,0,0,.35)}
+#method{position:fixed;inset:calc(var(--band-h) + 8px) 12px auto auto;margin:0;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - var(--band-h) - 24px);overflow:auto;padding:18px 20px 20px;color:var(--ink);background:var(--surface);border:1px solid var(--seam);border-radius:var(--r);box-shadow:0 12px 40px -12px rgba(0,0,0,.35)}
 #method h2{margin:0 0 4px;font-size:19px;font-weight:700}
 #method h3{margin:18px 0 4px;font-size:14px;font-weight:700}
 #method p,#method li{font-size:14px;line-height:1.5;color:var(--ink-2);margin:0}
@@ -255,14 +273,18 @@ figcaption span{font-weight:400;color:var(--ink-3)}
 #method .dl{display:grid;gap:6px;margin-top:6px}
 #method .dl a{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--cold-ink);text-decoration:none;padding:6px 8px;border:1px solid var(--seam);border-radius:var(--r)}
 #method .dl a:hover{background:var(--hover)}
-#method .dl a span{margin-left:auto;color:var(--ink-3);font-size:12px}
+#method .dl a span{margin-left:auto;color:var(--ink-3);font-size:12px;white-space:nowrap}
+#method table{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px;font-variant-numeric:tabular-nums}
+#method th,#method td{padding:4px 6px;border-top:1px solid var(--grid);text-align:right;color:var(--ink-2)}
+#method th{font-weight:600;color:var(--ink-3);font-size:12px;border-top:0}
+#method th:first-child,#method td:first-child{text-align:left;padding-left:0}
 .sim-box{margin-top:12px;padding:10px 12px;border-radius:var(--r);background:var(--cold-wash);color:var(--cold-ink);font-size:14px;line-height:1.45}
 .sim-box.flash{animation:flash 1.2s var(--ease)}
 @keyframes flash{from{outline:2px solid var(--focus);outline-offset:2px}to{outline:2px solid transparent;outline-offset:2px}}
 
 /* ---------- adaptatif ---------- */
 @media (max-width:1439px){
-  .stamp-v{font-size:28px;height:36px;line-height:36px}
+  .stamp-v{font-size:27px;height:36px;line-height:36px}
 }
 @media (max-width:1280px){
   .app{grid-template-columns:316px minmax(0,1fr) 300px}
@@ -270,18 +292,23 @@ figcaption span{font-weight:400;color:var(--ink-3)}
   .followed{padding:16px 16px 20px}
   .f-name{font-size:23px}
   .f-val{font-size:44px}
-  .stamp-v{font-size:25px;height:34px;line-height:34px}
+  .stamp-v{font-size:24px;height:34px;line-height:34px}
   .band{grid-template-columns:minmax(0,1fr) auto auto}
+  .colhead{grid-template-columns:22px minmax(0,1fr) 42px 38px 46px}
+  .r-val{width:42px}.r-c{width:38px}.r-w{width:46px}
+  .net div{padding:8px 8px 7px}
+  .net dd{font-size:18px}
 }
 @media (max-width:1100px){
   .app{grid-template-columns:316px minmax(0,1fr);grid-template-areas:"basins map" "basins time"}
   .followed{grid-area:map;align-self:start;justify-self:start;z-index:2;width:300px;margin:12px;max-height:calc(100% - 78px);border:1px solid var(--seam);border-radius:var(--r);box-shadow:0 4px 14px -6px rgba(0,0,0,.2);padding:14px 14px 16px}
   .followed .f-hint{display:none}
-  .legend .keys > :not(.k-ice):not(.k-basin){display:none}
-  .legend{width:250px}
-  .legend .range{display:none}
   .followed figure{margin-top:12px}
-  .followed .f-stats{margin-top:12px}
+}
+@media (max-width:1100px) and (min-width:861px){
+  .legend .keys > :not(.k-ice):not(.k-heat):not(.k-st){display:none}
+  .legend{width:250px}
+  .legend .range,.legend .range-t{display:none}
 }
 @media (max-width:860px){.followed .f-hint{display:block}}
 @media (max-width:1040px){
@@ -303,6 +330,8 @@ figcaption span{font-weight:400;color:var(--ink-3)}
   /* sur téléphone la légende passe sous la carte : elle ne masque plus le réseau */
   .legend{position:static;width:auto;border:0;border-top:1px solid var(--seam);border-radius:0;box-shadow:none;padding:10px 14px 12px}
   .legend .keys{margin-top:8px;padding-top:8px}
+  .legend .range{display:none}
+  .brand .p-x{display:none}
   .layers{right:8px;top:8px;width:212px}
   .ctrl-col{right:8px}
   .tl-row{flex-wrap:wrap}
@@ -310,23 +339,26 @@ figcaption span{font-weight:400;color:var(--ink-3)}
   .tl-mean{display:none}
   .speed{order:5;width:100%;margin:10px 0 0}
   .speed button{flex:1;padding:0 8px}
+  .hrs{flex-wrap:wrap}
+  .hours{grid-template-columns:repeat(12,minmax(0,1fr));order:3;flex-basis:100%}
+  .hours button{height:30px}
   .brand h1{white-space:normal;font-size:16px}
   .brand p{white-space:normal}
-  .legend .range{display:none}
   .legend h3{font-size:12px}
-  .axis span.h{display:none}
   #method{inset:8px;width:auto;max-height:calc(100dvh - 16px)}
   .btn-band .lbl{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-@media (forced-colors:active){.sw,.strip i,.ramp{forced-color-adjust:none}}
+@media (forced-colors:active){.sw,.track canvas,.ramp{forced-color-adjust:none}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.2 3.9 12 5.8l2.8-1.9M9.2 20.1 12 18.2l2.8 1.9M4.6 10.4l2.9 1.6-2.9 1.6M19.4 10.4 16.5 12l2.9 1.6"/></symbol>
   <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M14 14.8V4.5a2 2 0 0 0-4 0v10.3a4 4 0 1 0 4 0Z"/><path d="M12 17.5v-5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol>
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 3h5M10.5 3v6.2L5.2 18.4A1.7 1.7 0 0 0 6.7 21h10.6a1.7 1.7 0 0 0 1.5-2.6l-5.3-9.2V3"/><path d="M7.8 14.5h8.4"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M12 21a8 8 0 1 1 8-8"/><path d="M12 13l4-4"/><circle cx="12" cy="13" r="1.2"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 9 4.8-9 4.8-9-4.8 9-4.8Z"/><path d="m3 12.3 9 4.8 9-4.8M3 16.4l9 4.8 9-4.8"/></symbol>
   <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
@@ -343,7 +375,7 @@ figcaption span{font-weight:400;color:var(--ink-3)}
 <header class="band">
   <div class="brand">
     <h1>Températures des cours d'eau</h1>
-    <p>Roya · Bévéra · côtiers mentonnais, réseau de 18 capteurs</p>
+    <p>Roya · Bévéra · côtiers mentonnais<span class="p-x"> · année 2023, 18 capteurs</span></p>
   </div>
   <div class="stamp" aria-live="polite" aria-atomic="true">
     <span class="stamp-k">Situation du</span>
@@ -359,15 +391,18 @@ figcaption span{font-weight:400;color:var(--ink-3)}
   <aside class="basins" aria-label="Réseau et bassins versants">
     <div class="sec-h"><h2>Réseau</h2><span id="net-when"></span></div>
     <dl class="net" id="net">
-      <div><dt>Moyenne</dt><dd id="n-mean"></dd></div>
+      <div><dt id="n-mean-k">Moyenne</dt><dd id="n-mean"></dd></div>
       <div><dt>Minimum</dt><dd id="n-min"></dd><span class="who" id="n-min-w"></span></div>
       <div><dt>Maximum</dt><dd id="n-max"></dd><span class="who" id="n-max-w"></span></div>
-      <div><dt>Sous 1 °C</dt><dd id="n-neg"></dd></div>
+    </dl>
+    <dl class="net net2">
+      <div><dt>Sous 1 °C</dt><dd id="n-c"></dd><span class="who" id="n-c-w"></span></div>
+      <div><dt>Au-dessus de 19 °C</dt><dd id="n-w"></dd><span class="who" id="n-w-w"></span></div>
     </dl>
     <div class="sec-h"><h2>Bassins versants</h2><span>BD TOPO · amont → aval</span></div>
-    <div class="colhead" aria-hidden="true"><span></span><span>Cours d'eau · capteur</span><span>°C</span><span>h &lt; 1 °C</span></div>
+    <div class="colhead" aria-hidden="true"><span></span><span>Cours d'eau · capteur</span><span>°C</span><span>j &lt; 1</span><span>j &gt; 19</span></div>
     <div id="basin-list"></div>
-    <p class="note">« h &lt; 1 °C » : heures cumulées sous 1 °C (eau proche du gel) depuis le 1er janvier à 06 h, jusqu'à l'heure affichée. Chaque tronçon prend la valeur du capteur qui lui est rattaché.</p>
+    <p class="note">« j &lt; 1 » : jours où l'eau est passée sous 1 °C (proche du gel). « j &gt; 19 » : jours où elle a dépassé 19 °C (stress thermique pour la truite). Comptés du 1er janvier au jour affiché. Chaque tronçon prend la valeur du capteur qui lui est rattaché.</p>
   </aside>
 
   <section class="mapwrap" aria-label="Carte">
@@ -384,6 +419,7 @@ figcaption span{font-weight:400;color:var(--ink-3)}
         <label class="sw-row">Ombrage du relief<input type="checkbox" id="o-relief" checked></label>
         <label class="sw-row">Bassins versants<input type="checkbox" id="o-basins" checked></label>
         <label class="sw-row">Valeurs aux capteurs<input type="checkbox" id="o-labels" checked></label>
+        <label class="sw-row">Stations de mesure<input type="checkbox" id="o-stations" checked></label>
         <label class="sw-row">Relief 3D<input type="checkbox" id="o-3d"></label>
       </div>
     </details>
@@ -396,15 +432,17 @@ figcaption span{font-weight:400;color:var(--ink-3)}
 
     <div class="legend card" aria-label="Légende">
       <h3>Température de l'eau (°C)</h3>
-      <div class="ramp"><span class="ramp-zero"></span></div>
-      <div class="ramp-ticks"><span style="left:0">0</span><span style="left:16.667%" class="tk-seuil">1 · seuil</span><span style="left:50%">3</span><span style="left:100%">6</span></div>
+      <div class="ramp" id="ramp"><span class="ramp-thr" style="left:5%"></span><span class="ramp-thr" style="left:95%"></span></div>
+      <div class="ramp-ticks"><span style="left:5%" class="tk-c">1</span><span style="left:25%">5</span><span style="left:50%">10</span><span style="left:75%">15</span><span style="left:95%" class="tk-w">19</span></div>
       <div class="range" aria-hidden="true"><i id="lg-range"></i></div>
       <div class="range-t" id="lg-range-t"></div>
       <div class="keys">
-        <svg width="28" height="10" aria-hidden="true"><path d="M1 5h26" stroke="#0c1b2e" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><path d="M1 5h26" stroke="#3479c2" stroke-width="3.5" stroke-linecap="round"/></svg><span>Tronçon BD TOPO, couleur du capteur associé</span>
-        <svg class="k-ice" width="28" height="10" aria-hidden="true"><defs><linearGradient id="g-ice" gradientUnits="userSpaceOnUse" x1="1" x2="27" y1="0" y2="0"><stop offset="0" stop-color="#0b2a55"/><stop offset="1" stop-color="#1b5299"/></linearGradient></defs><path d="M1 5h26" stroke="#0c1b2e" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><path d="M1 5h26" stroke="url(#g-ice)" stroke-width="3.5" stroke-linecap="round"/><path d="M2 5h24" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 2.6"/></svg><span class="k-ice">Tronçon sous 1 °C (proche du gel)</span>
-        <svg width="28" height="14" aria-hidden="true"><circle cx="14" cy="7" r="5" fill="#3479c2" stroke="#fff" stroke-width="2"/></svg><span>Capteur (valeur horaire modélisée)</span>
-        <svg class="k-basin" width="28" height="14" aria-hidden="true"><rect x="2" y="2" width="11" height="10" rx="1" fill="#0b2e59" fill-opacity=".05" stroke="#0b2e59" stroke-opacity=".7" stroke-width="1.3"/><rect x="15" y="2" width="11" height="10" rx="1" fill="#2a78d6" fill-opacity=".22" stroke="#0b2e59" stroke-opacity=".7" stroke-width="1.3"/></svg><span class="k-basin">Bassin versant (bleuté si &lt; 1 °C)</span>
+        <svg width="28" height="10" aria-hidden="true"><defs><linearGradient id="g-div" gradientUnits="userSpaceOnUse" x1="1" x2="27" y1="0" y2="0"><stop offset="0" stop-color="#2156a2"/><stop offset=".5" stop-color="#d3d1cb"/><stop offset="1" stop-color="#a42d15"/></linearGradient></defs><path d="M1 5h26" stroke="#0c1b2e" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><path d="M1 5h26" stroke="url(#g-div)" stroke-width="3.5" stroke-linecap="round"/></svg><span>Tronçon BD TOPO, couleur de son capteur</span>
+        <svg class="k-ice" width="28" height="10" aria-hidden="true"><path d="M1 5h26" stroke="#0c1b2e" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><path d="M1 5h26" stroke="#17356d" stroke-width="3.5" stroke-linecap="round"/><path d="M2 5h24" stroke="#fff" stroke-width="1.4" stroke-dasharray="2 2.6"/></svg><span class="k-ice">Sous 1 °C : proche du gel</span>
+        <svg class="k-heat" width="28" height="14" aria-hidden="true"><defs><filter id="f-heat" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="1.6"/></filter></defs><path d="M3 7h22" stroke="#e4572e" stroke-opacity=".6" stroke-width="9" stroke-linecap="round" filter="url(#f-heat)"/><path d="M1 7h26" stroke="#0c1b2e" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><path d="M1 7h26" stroke="#8f2112" stroke-width="3.5" stroke-linecap="round"/></svg><span class="k-heat">Au-dessus de 19 °C : stress thermique</span>
+        <svg width="28" height="14" aria-hidden="true"><circle cx="14" cy="7" r="5" fill="#4683c5" stroke="#fff" stroke-width="2"/></svg><span>Capteur (valeur modélisée)</span>
+        <svg class="k-st" width="28" height="16" aria-hidden="true"><circle cx="14" cy="8" r="6.2" fill="#fff" stroke="#0c1b2e" stroke-width="2"/><circle cx="14" cy="8" r="2.8" fill="#ca602a"/></svg><span class="k-st">Station Hub'Eau (mesure réelle)</span>
+        <svg width="28" height="14" aria-hidden="true"><rect x="2" y="2" width="11" height="10" rx="1" fill="#2a78d6" fill-opacity=".22" stroke="#0b2e59" stroke-opacity=".7" stroke-width="1.3"/><rect x="15" y="2" width="11" height="10" rx="1" fill="#d9480f" fill-opacity=".22" stroke="#0b2e59" stroke-opacity=".7" stroke-width="1.3"/></svg><span>Bassin teinté si un tronçon est hors seuil</span>
       </div>
     </div>
     <div class="tip card" id="tip" role="tooltip"></div>
@@ -412,12 +450,12 @@ figcaption span{font-weight:400;color:var(--ink-3)}
 
   <section class="timeline" aria-label="Lecture temporelle">
     <div class="tl-row">
-      <button class="tbtn" id="prev" type="button" aria-label="Heure précédente"><svg class="ic"><use href="#i-left"/></svg></button>
+      <button class="tbtn" id="prev" type="button" aria-label="Jour précédent"><svg class="ic"><use href="#i-left"/></svg></button>
       <button class="tbtn play" id="play" type="button" aria-pressed="false" aria-label="Lancer la lecture">
         <svg class="ic-play svg-fill" viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.3 0-1.7L9.6 4.3C8.9 3.9 8 4.4 8 5.2Z"/></svg>
         <svg class="ic-pause svg-fill" viewBox="0 0 24 24" width="20" height="20"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>
       </button>
-      <button class="tbtn" id="next" type="button" aria-label="Heure suivante"><svg class="ic"><use href="#i-right"/></svg></button>
+      <button class="tbtn" id="next" type="button" aria-label="Jour suivant"><svg class="ic"><use href="#i-right"/></svg></button>
       <output class="tl-time" id="tl-time" for="scrub"></output>
       <span class="tl-mean" id="tl-mean"></span>
       <div class="speed" role="group" aria-label="Vitesse de lecture">
@@ -427,18 +465,25 @@ figcaption span{font-weight:400;color:var(--ink-3)}
         <button type="button" data-speed="4" aria-pressed="false">4×</button>
       </div>
     </div>
+    <div class="tl-cap"><span class="tl-what">2023 jour par jour : capteurs hors seuil, puis moyenne du réseau</span><span class="tl-keys"><span><i style="background:#2156a2"></i>sous 1 °C</span><span><i style="background:#a42d15"></i>au-dessus de 19 °C</span></span></div>
     <div class="track" id="track">
-      <div id="frz"></div>
-      <div class="strip" id="strip" aria-hidden="true"></div>
+      <canvas id="hist" aria-hidden="true"></canvas>
+      <canvas id="strip" aria-hidden="true"></canvas>
       <div class="hoverline" id="hoverline"></div>
       <div class="marker" id="marker"></div>
-      <input type="range" id="scrub" min="0" max="54" step="1" value="0" aria-label="Heure affichée">
+      <input type="range" id="scrub" min="0" max="364" step="1" value="0" aria-label="Jour affiché">
       <div class="ttip card" id="ttip"></div>
     </div>
     <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="hrs">
+      <button type="button" class="h-all" id="h-all" aria-pressed="true">Journée</button>
+      <div class="hours" id="hours" role="group" aria-label="Heure du jour, en UTC"></div>
+      <span class="h-utc">h UTC</span>
+    </div>
   </section>
 
   <aside class="followed" aria-label="Cours d'eau suivi" id="followed">
+    <p class="f-kind" id="f-kind"></p>
     <h2 class="f-name" id="f-name"></h2>
     <p class="f-meta" id="f-meta"></p>
     <div class="f-now">
@@ -447,82 +492,98 @@ figcaption span{font-weight:400;color:var(--ink-3)}
       <div class="f-side"><span id="f-state"></span><span class="f-delta" id="f-delta"></span></div>
     </div>
     <figure>
-      <figcaption>Sur 55 heures <span id="f-cap">valeurs horaires modélisées</span></figcaption>
-      <div class="chart" id="chart"><svg id="chart-svg" height="176" role="img" aria-label="Courbe de température du cours d'eau suivi"></svg><div class="ctip card" id="ctip"></div></div>
-      <div class="chart-keys"><span><i style="background:#0c1b2e;height:2px"></i>Cours d'eau suivi</span><span><i style="background:rgba(12,27,46,.09);border-block:1px solid rgba(12,27,46,.4)"></i><span id="k-err">Incertitude ±1,4 °C</span></span><span><i style="background:#dde3ea"></i>Étendue des 18 capteurs</span><span><i style="background:var(--cold-wash);border:1px solid var(--cold-line)"></i>Sous 1 °C</span></div>
+      <figcaption>Année 2023 <span id="cy-cap"></span></figcaption>
+      <div class="chart" id="chart-y"><svg id="cy-svg" height="150" role="img" aria-label="Courbe annuelle de température"></svg><div class="ctip card" id="cy-tip"></div></div>
+      <div class="chart-keys" id="cy-keys"></div>
     </figure>
+    <figure>
+      <figcaption><span style="color:var(--ink);font-weight:600" id="cd-title"></span><span>heures UTC</span></figcaption>
+      <div class="chart" id="chart-d"><svg id="cd-svg" height="112" role="img" aria-label="Courbe horaire du jour affiché"></svg><div class="ctip card" id="cd-tip"></div></div>
+    </figure>
+    <h3 class="f-h" id="f-h"></h3>
     <dl class="f-stats" id="f-stats"></dl>
-    <p class="f-hint">Cliquez un cours d'eau sur la carte ou dans la liste pour le suivre. Cliquez la courbe ou la frise pour changer d'heure. Raccourcis : espace (lecture), ← → (heure par heure).</p>
+    <p class="f-hint">Cliquez un cours d'eau ou une station sur la carte, ou une ligne de la liste. Cliquez les courbes ou la frise pour changer de jour ou d'heure. Raccourcis : espace (lecture), ← → (jour ou heure suivante).</p>
   </aside>
 </main>
 
 <div id="method" popover>
   <h2>Méthode et sources</h2>
   <button class="tbtn close" type="button" popovertarget="method" popovertargetaction="hide" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button>
-  <p>Carte des températures horaires de 22 tronçons de cours d'eau rattachés à 18 capteurs, dans cinq bassins versants de la Roya, de la Bévéra et des côtiers mentonnais (Alpes-Maritimes).</p>
-  <div class="sim-box"><strong>Données modélisées.</strong> Les températures du jeu d'origine n'étaient pas vraisemblables pour un mois de janvier : jusqu'à −4,9 °C pour de l'eau liquide, des sauts de 3 °C par heure en moyenne, et les mêmes valeurs en montagne et sur la côte. Elles ont été remplacées par une estimation tirée de la température de l'air : ce sont des ordres de grandeur, pas des mesures.</div>
-  <h3>Données</h3>
+  <p>Température de l'eau de 22 tronçons de cours d'eau rattachés à 18 capteurs, dans cinq bassins versants de la Roya, de la Bévéra et des côtiers mentonnais (Alpes-Maritimes), heure par heure sur l'année 2023.</p>
+  <div class="sim-box"><strong>Données modélisées.</strong> Il n'existe pas de mesures de ces 18 capteurs pour 2023. Les températures de l'eau sont estimées à partir de la température de l'air : ce sont des ordres de grandeur, pas des mesures. Deux stations Hub'Eau de la zone ont mesuré en 2023 : cliquez leur symbole sur la carte pour comparer mesure et estimation.</div>
+  <h3>Deux seuils</h3>
   <ul>
-    <li>18 capteurs, 55 heures du 1er janvier 2025 à 06 h au 3 janvier 2025 à 12 h (heures UTC, telles que fournies).</li>
-    <li>Cours d'eau : IGN BD TOPO, 22 tronçons de 18 cours d'eau. Chaque tronçon prend la valeur du capteur qui lui est rattaché.</li>
-    <li>Bassins versants : IGN BD TOPO V3, classe <code>bassin_versant_topographique</code>, service WFS de la Géoplateforme. Chaque tronçon est rattaché au bassin qui contient la plus grande part de sa longueur.</li>
+    <li><strong>1 °C</strong> : eau proche du gel, de la glace peut se former. Un jour compte s'il passe sous 1 °C à au moins une heure (minimum journalier).</li>
+    <li><strong>19 °C</strong> : seuil de stress thermique couramment retenu pour la truite fario. Un jour compte s'il dépasse 19 °C à au moins une heure (maximum journalier).</li>
+    <li>Tmm30j : la moyenne la plus élevée des températures journalières sur 30 jours consécutifs, indicateur classique de l'habitat de la truite.</li>
   </ul>
   <h3>Estimation des températures de l'eau</h3>
   <ul>
-    <li>Air : température horaire à 2 m de la réanalyse Open-Meteo (ERA5), du 20 décembre 2024 au 3 janvier 2025, au point et à l'altitude de chaque capteur (de 420 à 1 980 m).</li>
-    <li>Eau : T<sub>eau</sub> = 2,27 + 0,5 × T<sub>air</sub> lissée sur 48 h + 0,12 × écart jour/nuit (lissage sur 4 h), avec 2 h de retard. L'eau liquide ne descend pas sous 0 °C : les valeurs sont bornées à 0 °C.</li>
-    <li>Calage sur les deux stations Hub'Eau les plus proches qui ont mesuré en janvier : Paillon de Contes à Coaraze (janvier 2025, de 3,4 à 7,6 °C) et Bévéra à Moulinet (janvier 2024, de 1,4 à 5,8 °C). Écart quadratique moyen : 1,3 °C et 1,4 °C. Le cycle jour/nuit d'environ 1 °C est reproduit.</li>
-    <li>Incertitude : environ ±1,4 °C, tracée autour de la courbe du cours d'eau suivi. Une heure affichée sous 1 °C y est donc probable, pas certaine.</li>
-    <li>Les valeurs d'origine restent disponibles dans <code>data/origine/</code>.</li>
+    <li>Air : température horaire à 2 m de la réanalyse Open-Meteo (ERA5), au point et à l'altitude de chaque capteur (de 422 à 1 978 m), de novembre 2022 à décembre 2023.</li>
+    <li>Modèle : courbe en S (modèle de Mohseni) appliquée à la température de l'air lissée sur deux semaines et sur deux jours, avec un terme d'altitude, un terme jour/nuit et 3 h de retard. L'eau liquide ne descend pas sous 0 °C.</li>
+    <li>Calage : 16 stations Hub'Eau des Alpes-Maritimes et des Alpes-de-Haute-Provence, de 14 à 1 454 m d'altitude. Mesures de 2023 pour la Roya, la Bévéra, la Vésubie et la Tinée, de 2025 pour les autres. Contrôle : journées d'au moins 20 h, sans saut de plus de 3 °C par heure.</li>
+  </ul>
+  <h3>Précision</h3>
+  <p>Chaque station est estimée par un modèle calé sans elle. Écart moyen sur la température journalière :</p>
+  <table id="m-val"><thead><tr><th>Station</th><th>Altitude</th><th>Jours</th><th>Écart</th><th>Biais</th></tr></thead><tbody></tbody></table>
+  <ul style="margin-top:8px">
+    <li>Incertitude retenue : ±1,5 °C, et ±2,5 °C au-dessus de 1 500 m. Aucune station de calage n'est plus haute : six capteurs sont en extrapolation.</li>
+    <li>Les pointes d'été des rivières de fond de vallée sont sous-estimées : l'ensoleillement et les faibles débits ne sont pas pris en compte. <span id="m-breil"></span> Le nombre de jours au-dessus de 19 °C est donc un minimum.</li>
   </ul>
   <h3>Correction et reprojection</h3>
   <ul>
     <li>La couche des cours d'eau était déclarée en WGS 84 (EPSG:4326) alors que ses coordonnées étaient en Lambert-93 (EPSG:2154). Le système a été réattribué, puis la couche reprojetée en WGS 84.</li>
     <li>Contrôle : la distance entre chaque capteur et son tronçon est de 0 m après correction.</li>
-    <li>Toponymes réencodés en UTF-8 (accents corrigés).</li>
+    <li>Toponymes réencodés en UTF-8 (accents corrigés). Bassins versants : IGN BD TOPO V3, classe <code>bassin_versant_topographique</code> ; chaque tronçon est rattaché au bassin qui contient la plus grande part de sa longueur.</li>
   </ul>
   <h3>Symbologie</h3>
   <ul>
-    <li>Échelle séquentielle bleue de 0 à 6 °C : plus le bleu est foncé, plus l'eau est froide. Couleurs interpolées dans l'espace CIELAB.</li>
-    <li>Seuil de 1 °C : en dessous, l'eau est proche du gel et de la glace peut se former. Ces tronçons portent des tirets blancs.</li>
-    <li>Les couleurs passent en fondu d'une heure à la suivante. Les valeurs affichées restent les valeurs horaires du jeu de données, jamais des valeurs interpolées.</li>
-    <li>Un bassin versant se teinte de bleu dès qu'un de ses tronçons passe sous 1 °C, d'autant plus que la part de tronçons concernés est grande.</li>
+    <li>Échelle divergente de 0 à 20 °C centrée sur 10 °C : bleu pour l'eau froide, gris pour l'eau tempérée, rouge pour l'eau chaude. Les deux seuils sont symétriques (10 − 9 et 10 + 9). Couleurs interpolées dans l'espace CIELAB, contrôlées pour les daltonismes.</li>
+    <li>« Journée » : moyenne de la journée (UTC). Une heure choisie : valeur horaire. Tirets blancs : passé sous 1 °C ; halo rouge : au-dessus de 19 °C.</li>
+    <li>Un bassin versant se teinte de bleu ou de rouge selon la part de ses tronçons hors seuil.</li>
   </ul>
   <h3>Fonds de carte</h3>
   <p>Plan IGN (style gris), photographies aériennes et estompage du relief : IGN Géoplateforme. Relief 3D : modèle numérique de terrain Terrarium (Mapzen, AWS Open Data).</p>
   <h3>Sources des températures</h3>
-  <p>Hub'Eau, API « Température des cours d'eau » (OFB, réseau Naïades). Open-Meteo, API historique (réanalyse ERA5, Copernicus), licence CC BY 4.0.</p>
+  <p>Hub'Eau, API « Température des cours d'eau » (OFB, réseau Naïades), données non qualifiées. Open-Meteo, API historique (réanalyse ERA5, Copernicus), licence CC BY 4.0.</p>
   <h3>Télécharger les données</h3>
   <div class="dl">
+    <a href="data/temperatures_journalieres_2023.csv" download><svg class="ic"><use href="#i-dl"/></svg>Températures journalières 2023<span>CSV · 0,2 Mo</span></a>
+    <a href="data/temperatures_horaires_2023.csv" download><svg class="ic"><use href="#i-dl"/></svg>Températures horaires 2023 (eau et air)<span>CSV · 6,7 Mo</span></a>
+    <a href="data/temperatures_journalieres_2023.gpkg" download><svg class="ic"><use href="#i-dl"/></svg>Cours d'eau et capteurs jour par jour<span>GPKG</span></a>
+    <a href="data/stations_mesure_2023.csv" download><svg class="ic"><use href="#i-dl"/></svg>Stations de la zone : mesure et estimation<span>CSV · 1,1 Mo</span></a>
+    <a href="data/validation_stations.csv" download><svg class="ic"><use href="#i-dl"/></svg>Précision station par station<span>CSV</span></a>
     <a href="data/cours_eau_wgs84.geojson" download><svg class="ic"><use href="#i-dl"/></svg>Cours d'eau (WGS 84)<span>GeoJSON</span></a>
     <a href="data/capteurs_wgs84.geojson" download><svg class="ic"><use href="#i-dl"/></svg>Capteurs (WGS 84)<span>GeoJSON</span></a>
     <a href="data/bassins_versants_wgs84.geojson" download><svg class="ic"><use href="#i-dl"/></svg>Bassins versants BD TOPO<span>GeoJSON</span></a>
-    <a href="data/mesures_horaires.csv" download><svg class="ic"><use href="#i-dl"/></svg>Températures horaires modélisées<span>CSV</span></a>
-    <a href="data/temperatures_modelisees.gpkg" download><svg class="ic"><use href="#i-dl"/></svg>Cours d'eau et capteurs heure par heure<span>GPKG</span></a>
-    <a href="data/references/hubeau_temperature_eau_janvier.csv" download><svg class="ic"><use href="#i-dl"/></svg>Référence : stations Hub'Eau en janvier<span>CSV</span></a>
-    <a href="data/references/air_open-meteo_capteurs.csv" download><svg class="ic"><use href="#i-dl"/></svg>Référence : température de l'air (Open-Meteo)<span>CSV</span></a>
-    <a href="data/origine/mesures_horaires_origine.csv" download><svg class="ic"><use href="#i-dl"/></svg>Valeurs d'origine (non retenues)<span>CSV</span></a>
+    <a href="data/references/hubeau_temperature_eau_calage.csv" download><svg class="ic"><use href="#i-dl"/></svg>Référence : mesures Hub'Eau du calage<span>CSV · 2,8 Mo</span></a>
+    <a href="data/references/stations_hubeau.csv" download><svg class="ic"><use href="#i-dl"/></svg>Référence : les 19 stations Hub'Eau<span>CSV</span></a>
+    <a href="data/references/air_open-meteo.csv" download><svg class="ic"><use href="#i-dl"/></svg>Référence : température de l'air (Open-Meteo)<span>CSV · 15 Mo</span></a>
+    <a href="data/origine/mesures_horaires_origine.csv" download><svg class="ic"><use href="#i-dl"/></svg>Valeurs d'origine, janvier 2025 (non retenues)<span>CSV</span></a>
   </div>
 </div>
 
-<script src="data/donnees.js?v=5"></script>
+<script src="data/donnees.js?v=6"></script>
+<script src="data/horaire_2023.js?v=1"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 (() => {
 'use strict';
-const D = window.DONNEES;
-const T = D.times, N = T.length, SER = D.series, CPTS = D.capteurs;
-const RAMP = [[0,'#0b2a55'],[1.5,'#1b5299'],[3,'#3479c2'],[4.5,'#5f9bd8'],[6,'#8db8e6']];
-const SEUIL = (D.modele && D.modele.seuil_c) || 1;   /* eau proche du gel : formation de glace possible */
-const ERR = (D.modele && D.modele.erreur_type_c) || 1.4;   /* erreur type du modèle face aux stations Hub'Eau */
+const D = window.DONNEES, HR = window.HORAIRE;
+const CPTS = D.capteurs, NH = D.n_heures, ND = NH / 24, M = D.modele;
+const FROID = M.seuil_froid_c, CHAUD = M.seuil_chaud_c, ERR = M.erreur_c, ERR_H = M.erreur_haute_c, ALT_H = M.altitude_haute_m;
+/* échelle divergente : bleu (froid) → gris neutre à 10 °C → rouge (chaud), seuils symétriques 1 et 19 °C */
+const RAMP = [[0,'#17356d'],[2.5,'#2156a2'],[5,'#4683c5'],[7.5,'#86b0d5'],[10,'#d3d1cb'],[12.5,'#d89c67'],[15,'#ca602a'],[17.5,'#a42d15'],[20,'#6c1515']];
 const R0 = RAMP[0][0], R1 = RAMP[RAMP.length - 1][0];
+const COL_C = '#2156a2', COL_W = '#a42d15', INK_C = '#123f7a', INK_W = '#8f2a12', COL_MES = '#2a78d6';
 const STYLE_URL = 'https://data.geopf.fr/annexes/ressources/vectorTiles/styles/PLAN.IGN/gris.json';
 const WMTS = (layer, style, fmt) => `https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=${layer}&STYLE=${style}&TILEMATRIXSET=PM&FORMAT=${fmt}&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}`;
 const BASIN_ORDER = ['BASSVERS0000002150459102','BASSVERS0000002150461387','BASSVERS0000002150456303','BASSVERS0000002150456251','BASSVERS0000002150455464'];
 const BASIN_SHORT = {BASSVERS0000002150459102:'Roya amont',BASSVERS0000002150461387:'Roya médiane',BASSVERS0000002150456303:'Roya aval',BASSVERS0000002150456251:'Bévéra',BASSVERS0000002150455464:'Caréi et côtiers'};
-const STEP_MS = {0.5:1800, 1:900, 2:450, 4:225};
+const STEP_DAY = {0.5:720, 1:360, 2:180, 4:90}, STEP_HOUR = {0.5:1400, 1:700, 2:350, 4:175};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ---------- couleurs (CIELAB, identique à interpolate-lab) ---------- */
 const lin = c => (c /= 255) <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4;
@@ -542,30 +603,48 @@ function labToHex([L,a,b]){
 }
 const RL = RAMP.map(([t,h]) => [t, hexToLab(h)]);
 function tcol(v){
-  v = Math.max(R0, Math.min(R1, v));
+  if (!Number.isFinite(v)) return '#b8c2ce';
+  v = clamp(v, R0, R1);
   for (let k = 0; k < RL.length - 1; k++){
     const [a, A] = RL[k], [b, B] = RL[k+1];
     if (v <= b){ const u = (v - a) / (b - a); return labToHex(A.map((x, i) => x + (B[i] - x) * u)); }
   }
   return RAMP[RAMP.length - 1][1];
 }
-const COLOR_EXPR = ['interpolate-lab', ['linear'], ['coalesce', ['feature-state', 't'], 3], ...RAMP.flat()];
+const COLOR_EXPR = ['interpolate-lab', ['linear'], ['coalesce', ['feature-state', 't'], 10], ...RAMP.flat()];
+$('#ramp').style.background = `linear-gradient(90deg,${RAMP.map(([t, h]) => `${h} ${(t - R0) / (R1 - R0) * 100}%`).join(',')})`;
 
 /* ---------- formats ---------- */
 const fmt = (v, d = 1) => (v < -0.04 ? '−' : '') + Math.abs(v).toFixed(d).replace('.', ',');
 const fmtS = v => (v > 0.04 ? '+' : '') + fmt(v);
+const nfr = v => v.toLocaleString('fr-FR');
 const DAYS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
 const DAYS_S = ['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
 const MONTHS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
 const MONTHS_S = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
-const TP = T.map(s => { const [d, h] = s.split('T'); const [Y, M, Dd] = d.split('-').map(Number); const [hh, mm] = h.split(':').map(Number); return {Y, M, D: Dd, hh, mm, dow: new Date(Date.UTC(Y, M - 1, Dd)).getUTCDay()}; });
-const hhmm = p => String(p.hh).padStart(2,'0') + ' h ' + String(p.mm).padStart(2,'0');
+const T0 = Date.parse(D.debut);
+const DP = Array.from({length: ND}, (_, d) => { const t = new Date(T0 + d * 864e5); return {Y: t.getUTCFullYear(), M: t.getUTCMonth() + 1, D: t.getUTCDate(), dow: t.getUTCDay()}; });
+const MSTART = DP.map((p, d) => p.D === 1 ? d : -1).filter(d => d >= 0);
 const dayN = p => p.D === 1 ? '1er' : String(p.D);
-const stampTxt = i => { const p = TP[i]; return `${DAYS[p.dow]} ${dayN(p)} ${MONTHS[p.M-1]} ${p.Y} à ${hhmm(p)}`; };
-const shortTxt = i => { const p = TP[i]; return `${DAYS_S[p.dow]} ${dayN(p)} ${MONTHS_S[p.M-1]} · ${hhmm(p)}`; };
-const dayTxt = i => { const p = TP[i]; return `${DAYS_S[p.dow]} ${dayN(p)} ${MONTHS_S[p.M-1]}`; };
+const dLong = d => { const p = DP[d]; return `${DAYS[p.dow]} ${dayN(p)} ${MONTHS[p.M-1]} ${p.Y}`; };
+const dMed = d => { const p = DP[d]; return `${DAYS_S[p.dow]} ${dayN(p)} ${MONTHS_S[p.M-1]}`; };
+const dShort = d => { const p = DP[d]; return `${dayN(p)} ${MONTHS_S[p.M-1]}`; };
+const dPlain = d => { const p = DP[d]; return `${dayN(p)} ${MONTHS[p.M-1]}`; };
+const hh = h => String(h).padStart(2, '0') + ' h';
 
-/* ---------- modèle ---------- */
+/* ---------- données ---------- */
+const tenth = a => { const o = new Float32Array(a.length); for (let i = 0; i < a.length; i++) o[i] = a[i] === null ? NaN : a[i] / 10; return o; };
+function daily(h, need){
+  const mean = new Float32Array(ND), mn = new Float32Array(ND), mx = new Float32Array(ND);
+  for (let d = 0; d < ND; d++){
+    let s = 0, n = 0, a = Infinity, b = -Infinity;
+    for (let k = d * 24; k < d * 24 + 24; k++){ const v = h[k]; if (Number.isFinite(v)){ s += v; n++; if (v < a) a = v; if (v > b) b = v; } }
+    const ok = n >= (need || 24); mean[d] = ok ? s / n : NaN; mn[d] = ok ? a : NaN; mx[d] = ok ? b : NaN;
+  }
+  return {mean, mn, mx};
+}
+function runs(flags){ const r = []; let a = -1; flags.forEach((f, i) => { if (f && a < 0) a = i; if (!f && a >= 0){ r.push([a, i - 1]); a = -1; } }); if (a >= 0) r.push([a, flags.length - 1]); return r; }
+const longest = r => r.reduce((x, y) => (y[1] - y[0] > x[1] - x[0] ? y : x), r[0]);
 const C = {};
 for (const f of D.rivers.features){
   const p = f.properties;
@@ -574,17 +653,36 @@ for (const f of D.rivers.features){
 }
 for (const f of D.sensors.features){ const o = C[f.properties.nom]; o.sensorId = f.id; o.lnglat = f.geometry.coordinates; }
 for (const c of CPTS){
-  const o = C[c], s = SER[c]; o.s = s;
-  o.min = Math.min(...s); o.max = Math.max(...s); o.mean = s.reduce((a, b) => a + b, 0) / N;
-  o.iMin = s.indexOf(o.min); o.iMax = s.indexOf(o.max);
-  o.cumNeg = []; let n = 0; s.forEach((v, i) => { if (v < SEUIL) n++; o.cumNeg[i] = n; });
-  o.runs = runs(s.map(v => v < SEUIL));
+  const o = C[c]; o.alt = D.altitudes[c]; o.err = o.alt > ALT_H ? ERR_H : ERR;
+  o.h = tenth(HR.capteurs[c]);
+  const dd = daily(o.h); o.dMean = dd.mean; o.dMin = dd.mn; o.dMax = dd.mx;
+  const cold = Array.from(o.dMin, v => v < FROID), hot = Array.from(o.dMax, v => v > CHAUD);
+  o.cumC = new Int16Array(ND); o.cumH = new Int16Array(ND);
+  let a = 0, b = 0; for (let d = 0; d < ND; d++){ a += cold[d]; b += hot[d]; o.cumC[d] = a; o.cumH[d] = b; }
+  o.runsC = runs(cold); o.runsH = runs(hot);
+  let mn = Infinity, mx = -Infinity, s = 0; for (let k = 0; k < NH; k++){ const v = o.h[k]; s += v; if (v < mn){ mn = v; o.kMin = k; } if (v > mx){ mx = v; o.kMax = k; } }
+  o.min = mn; o.max = mx; o.mean = s / NH;
+  let w = 0; for (let d = 0; d < 30; d++) w += o.dMean[d]; o.tmm = {v: w / 30, a: 0};
+  for (let d = 30; d < ND; d++){ w += o.dMean[d] - o.dMean[d - 30]; if (w / 30 > o.tmm.v) o.tmm = {v: w / 30, a: d - 29}; }
 }
-function runs(flags){ const r = []; let a = -1; flags.forEach((f, i) => { if (f && a < 0) a = i; if (!f && a >= 0){ r.push([a, i - 1]); a = -1; } }); if (a >= 0) r.push([a, flags.length - 1]); return r; }
-const NET = T.map((_, i) => {
-  let sum = 0, mn = Infinity, mx = -Infinity, cmn, cmx, neg = 0;
-  for (const c of CPTS){ const v = SER[c][i]; sum += v; if (v < mn){ mn = v; cmn = c; } if (v > mx){ mx = v; cmx = c; } if (v < SEUIL) neg++; }
-  return {mean: sum / CPTS.length, min: mn, max: mx, cmin: cmn, cmax: cmx, neg};
+const ST = {};
+for (const f of D.stations.features){
+  const p = f.properties, s = HR.stations[p.code], nom = p.nom.charAt(0).toUpperCase() + p.nom.slice(1);
+  const o = ST[p.code] = {code: p.code, fid: f.id, name: nom, court: p.nom.split(' à ').pop(), alt: p.altitude_m, lnglat: f.geometry.coordinates, err: p.altitude_m > ALT_H ? ERR_H : ERR, val: M.validation[p.code]};
+  o.est = tenth(s.estime); o.mes = tenth(s.mesure);
+  const de = daily(o.est), dm = daily(o.mes, 20);
+  o.dEst = de.mean; o.dEstMax = de.mx; o.dMes = dm.mean; o.dMesMin = dm.mn; o.dMesMax = dm.mx;
+  o.days = []; for (let d = 0; d < ND; d++) if (Number.isFinite(o.dMes[d])) o.days.push(d);
+  o.hours = Array.from(o.mes).filter(Number.isFinite).length;
+  let mxM = -Infinity, mxE = -Infinity; for (let k = 0; k < NH; k++) if (Number.isFinite(o.mes[k])){ mxM = Math.max(mxM, o.mes[k]); mxE = Math.max(mxE, o.est[k]); }
+  o.maxM = mxM; o.maxE = mxE;
+  o.hotM = o.days.filter(d => o.dMesMax[d] > CHAUD).length; o.hotE = o.days.filter(d => o.dEstMax[d] > CHAUD).length;
+}
+/* réseau jour par jour : moyenne des moyennes journalières, capteurs hors seuil */
+const NETD = Array.from({length: ND}, (_, d) => {
+  let s = 0, mn = Infinity, mx = -Infinity, nc = 0, nh = 0;
+  for (const c of CPTS){ const o = C[c], v = o.dMean[d]; s += v; mn = Math.min(mn, v); mx = Math.max(mx, v); nc += o.dMin[d] < FROID; nh += o.dMax[d] > CHAUD; }
+  return {mean: s / CPTS.length, min: mn, max: mx, nc, nh};
 });
 const BASINS = BASIN_ORDER.map(id => {
   const f = D.basins.features.find(b => b.properties.cleabs === id);
@@ -595,8 +693,7 @@ const BOUNDS = (() => { let a = [180, 90, -180, -90]; const add = c => { a[0] = 
   D.basins.features.forEach(f => f.geometry.coordinates.forEach(p => p[0].forEach(add))); return [[a[0], a[1]], [a[2], a[3]]]; })();
 function bboxOf(f){ let a = [180, 90, -180, -90]; f.geometry.coordinates.forEach(p => p[0].forEach(c => { a[0] = Math.min(a[0], c[0]); a[1] = Math.min(a[1], c[1]); a[2] = Math.max(a[2], c[0]); a[3] = Math.max(a[3], c[1]); })); return [[a[0], a[1]], [a[2], a[3]]]; }
 /* obstacles pour les étiquettes de bassin : sommets des cours d'eau (un sur trois) et capteurs */
-const OBST = (() => { const pts = []; for (const f of D.rivers.features){ const lines = f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates; for (const l of lines) l.forEach((c, k) => { if (k % 3 === 0 || k === l.length - 1) pts.push(c); }); } D.sensors.features.forEach(f => pts.push(f.geometry.coordinates)); return pts; })();
-const basinMean = (b, i) => b.members.reduce((a, c) => a + SER[c][i], 0) / b.members.length;
+const OBST = (() => { const pts = []; for (const f of D.rivers.features){ const lines = f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates; for (const l of lines) l.forEach((c, k) => { if (k % 3 === 0 || k === l.length - 1) pts.push(c); }); } D.sensors.features.forEach(f => pts.push(f.geometry.coordinates)); D.stations.features.forEach(f => pts.push(f.geometry.coordinates)); return pts; })();
 function labelPoint(geom){
   const polys = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
   const area = r => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j][0] - r[i][0]) * (r[j][1] + r[i][1]); return Math.abs(s); };
@@ -621,9 +718,28 @@ function labelPoint(geom){
 }
 
 /* ---------- état ---------- */
-const S = {i: 0, playing: false, speed: 1, sel: 'Cpt_04', hover: null, base: 'plan'};
-(() => { const h = new URLSearchParams(location.hash.slice(1)); const t = +h.get('h'); if (Number.isInteger(t) && t >= 0 && t < N) S.i = t; if (C[h.get('c')]) S.sel = h.get('c'); })();
-let hashTimer; const saveHash = () => { clearTimeout(hashTimer); hashTimer = setTimeout(() => history.replaceState(null, '', `#h=${S.i}&c=${S.sel}`), 250); };
+const HOT_DAY = NETD.reduce((b, n, d) => n.mean > NETD[b].mean ? d : b, 0);
+const HOT_CPT = CPTS.reduce((b, c) => C[c].cumH[ND - 1] > C[b].cumH[ND - 1] ? c : b, CPTS[0]);
+const S = {d: HOT_DAY, h: null, playing: false, speed: 1, sel: HOT_CPT, hover: null, base: 'plan'};
+(() => { const q = new URLSearchParams(location.hash.slice(1)); const d = q.get('d'), h = q.get('h'), c = q.get('c');
+  if (d !== null && Number.isInteger(+d) && +d >= 0 && +d < ND) S.d = +d;
+  if (h !== null && Number.isInteger(+h) && +h >= 0 && +h < 24) S.h = +h;
+  if (C[c] || ST[c]) S.sel = c; })();
+let hashTimer; const saveHash = () => { clearTimeout(hashTimer); hashTimer = setTimeout(() => history.replaceState(null, '', `#d=${S.d}${S.h === null ? '' : '&h=' + S.h}&c=${S.sel}`), 250); };
+const isSt = () => !!ST[S.sel];
+const kNow = () => S.h === null ? -1 : S.d * 24 + S.h;
+const whenLong = () => S.h === null ? dLong(S.d) : `${dLong(S.d)} à ${hh(S.h)}`;
+const whenShort = () => S.h === null ? `${dMed(S.d)} 2023` : `${dMed(S.d)} · ${hh(S.h)}`;
+/* valeur affichée d'un capteur : moyenne du jour ou valeur horaire ; seuils sur le minimum et le maximum du jour */
+function snap(){
+  const k = kNow(), vals = {}; let s = 0, mn = Infinity, mx = -Infinity, cmn, cmx, nc = 0, nh = 0;
+  for (const c of CPTS){
+    const o = C[c], v = k < 0 ? o.dMean[S.d] : o.h[k], cold = k < 0 ? o.dMin[S.d] < FROID : v < FROID, hot = k < 0 ? o.dMax[S.d] > CHAUD : v > CHAUD;
+    vals[c] = {v, cold, hot}; s += v; if (v < mn){ mn = v; cmn = c; } if (v > mx){ mx = v; cmx = c; } nc += cold; nh += hot;
+  }
+  return {vals, mean: s / CPTS.length, min: mn, max: mx, cmin: cmn, cmax: cmx, nc, nh};
+}
+const stNow = s => { const k = kNow(); return k < 0 ? {mes: s.dMes[S.d], est: s.dEst[S.d], min: s.dMesMin[S.d], max: s.dMesMax[S.d]} : {mes: s.mes[k], est: s.est[k], min: s.mes[k], max: s.mes[k]}; };
 
 /* ---------- liste des bassins ---------- */
 const rowRefs = {}, basinRefs = {};
@@ -632,16 +748,16 @@ for (const b of BASINS){
   const el = document.createElement('section'); el.className = 'basin'; el.dataset.basin = b.id;
   el.innerHTML = `<button class="basin-head" type="button" aria-label="Zoomer sur le bassin ${b.short}"><span class="b-name">${b.short}</span><span class="b-fig"></span><span class="b-state"></span></button>
     <p class="b-sub">${b.f.properties.toponyme} · ${fmt(b.f.properties.surface_km2)} km²</p>
-    <table class="rows"><caption class="sr-only">Cours d'eau du bassin ${b.short}</caption><thead class="sr-only"><tr><th>Couleur</th><th>Cours d'eau</th><th>Température (°C)</th><th>Heures sous 1 °C</th></tr></thead><tbody></tbody></table>`;
+    <table class="rows"><caption class="sr-only">Cours d'eau du bassin ${b.short}</caption><thead class="sr-only"><tr><th>Couleur</th><th>Cours d'eau</th><th>Température (°C)</th><th>Jours sous 1 °C</th><th>Jours au-dessus de 19 °C</th></tr></thead><tbody></tbody></table>`;
   const tb = el.querySelector('tbody');
   for (const c of b.members){
     const o = C[c], tr = document.createElement('tr'); tr.tabIndex = 0; tr.dataset.cpt = c;
-    tr.innerHTML = `<td><span class="sw"></span></td><td><span class="r-name"><b>${o.name}</b><small>${c.replace('Cpt_', 'C')}</small></span></td><td class="r-val"></td><td class="r-h"></td>`;
+    tr.innerHTML = `<td><span class="sw"></span></td><td><span class="r-name" title="${o.name} · ${c.replace('_', ' ')} · ${nfr(o.alt)} m"><b>${o.name}</b><small>${c.replace('Cpt_', 'C')}</small></span></td><td class="r-val"></td><td class="r-c"></td><td class="r-w"></td>`;
     tr.addEventListener('click', () => select(c, true));
     tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(c, true); } });
     tr.addEventListener('mouseenter', () => setHover(c)); tr.addEventListener('mouseleave', () => setHover(null));
     tb.appendChild(tr);
-    rowRefs[c] = {tr, sw: tr.querySelector('.sw'), val: tr.querySelector('.r-val'), h: tr.querySelector('.r-h')};
+    rowRefs[c] = {tr, sw: tr.querySelector('.sw'), val: tr.querySelector('.r-val'), c: tr.querySelector('.r-c'), w: tr.querySelector('.r-w')};
   }
   el.querySelector('.basin-head').addEventListener('click', () => fitTo(bboxOf(b.f)));
   el.addEventListener('mouseenter', () => setBasinHover(b.fid, true)); el.addEventListener('mouseleave', () => setBasinHover(b.fid, false));
@@ -649,80 +765,77 @@ for (const b of BASINS){
   basinRefs[b.id] = {el, state: el.querySelector('.b-state'), fig: el.querySelector('.b-fig'), last: null};
 }
 
-/* ---------- frise ---------- */
-const strip = $('#strip'), track = $('#track'), marker = $('#marker'), scrub = $('#scrub'), axis = $('#axis'), ttip = $('#ttip'), hoverline = $('#hoverline');
-NET.forEach((n, i) => { const c = document.createElement('i'); c.style.background = tcol(n.mean); if (TP[i].hh === 0) c.className = 'day'; strip.appendChild(c); });
-{ const netRuns = runs(NET.map(n => n.neg > 0)); const frz = $('#frz');
-  for (const [a, b] of netRuns){ const all = NET.slice(a, b + 1).every(n => n.neg === CPTS.length); const d = document.createElement('div'); d.className = 'frz';
-    d.style.left = `calc(${a / N * 100}% + 0px)`; d.style.width = `calc(${(b - a + 1) / N * 100}% - 1px)`;
-    d.title = `${shortTxt(a)} → ${shortTxt(b)} : ${all ? 'tous les capteurs' : 'au moins un capteur'} sous 1 °C`;
-    d.innerHTML = `<span data-full="${all ? 'Tout le réseau &lt; 1 °C' : '&lt; 1 °C'} · ${b - a + 1} h" data-short="${b - a + 1} h"><svg class="ic"><use href="#i-snow"/></svg><em></em></span>`; frz.appendChild(d); } }
-/* étiquettes des épisodes : version longue si la place le permet, sinon courte, sinon masquée */
-function fitFrz(){
-  const sps = [...document.querySelectorAll('#frz .frz span')], W = $('#track').clientWidth;
-  sps.forEach((sp, k) => {
-    const em = sp.querySelector('em'); sp.style.visibility = ''; em.innerHTML = sp.dataset.full;
-    const left = sp.parentElement.offsetLeft + 4, limit = Math.min(W + 8, sps[k + 1] ? sps[k + 1].parentElement.offsetLeft - 6 : Infinity);
-    if (left + sp.offsetWidth > limit) em.innerHTML = sp.dataset.short;
-    if (left + sp.offsetWidth > limit) sp.style.visibility = 'hidden';
-  });
-}
-new ResizeObserver(fitFrz).observe($('#track'));
-document.fonts && document.fonts.ready.then(fitFrz);
-TP.forEach((p, i) => {
-  const isDay = i === 0 || p.hh === 0; if (!isDay && p.hh % 6) return;
-  const s = document.createElement('span'); s.className = isDay ? 'd' : 'h';
-  s.textContent = isDay ? dayTxt(i) : `${String(p.hh).padStart(2,'0')} h`; s.style.left = `${i / N * 100}%`; axis.appendChild(s);
-});
-/* les heures cèdent la place aux jours : on masque toute étiquette d'heure qui toucherait sa voisine */
-function fitAxis(){
-  const spans = [...axis.children]; spans.forEach(s => s.style.visibility = '');
-  const days = spans.filter(s => s.classList.contains('d')).map(s => [s.offsetLeft, s.offsetLeft + s.offsetWidth]);
-  let prev = -Infinity;
-  for (const s of spans){
-    const a = s.offsetLeft, b = a + s.offsetWidth;
-    if (s.classList.contains('h') && (a < prev + 10 || days.some(([x, y]) => x > a && x < b + 10))){ s.style.visibility = 'hidden'; continue; }
-    prev = b;
+/* ---------- frise de l'année ---------- */
+const track = $('#track'), marker = $('#marker'), scrub = $('#scrub'), axis = $('#axis'), ttip = $('#ttip'), hoverline = $('#hoverline');
+const cvH = $('#hist'), cvS = $('#strip');
+function drawStrip(){
+  const W = track.clientWidth; if (!W) return;
+  const dpr = devicePixelRatio || 1, Wd = Math.round(W * dpr);
+  cvH.width = Wd; cvH.height = Math.round(22 * dpr); cvS.width = Wd; cvS.height = Math.round(24 * dpr);
+  const s = cvS.getContext('2d'), h = cvH.getContext('2d'), Hs = cvS.height, Hh = cvH.height, top = 2 * dpr;
+  const xs = d => Math.round(d * Wd / ND);
+  for (let d = 0; d < ND; d++){ s.fillStyle = tcol(NETD[d].mean); s.fillRect(xs(d), 0, xs(d + 1) - xs(d), Hs); }
+  s.fillStyle = 'rgba(255,255,255,.6)'; for (const d of MSTART.slice(1)) s.fillRect(xs(d), 0, Math.max(1, Math.round(dpr)), Hs);
+  h.fillStyle = '#e6eaef'; h.fillRect(0, top, Wd, Math.max(1, Math.round(dpr)));
+  for (let d = 0; d < ND; d++){
+    const n = NETD[d], x = xs(d), w = Math.max(1, xs(d + 1) - x), u = (Hh - top) / CPTS.length;
+    const hc = n.nc * u, hw = n.nh * u;
+    if (hc){ h.fillStyle = COL_C; h.fillRect(x, Hh - hc, w, hc); }
+    if (hw){ h.fillStyle = COL_W; h.fillRect(x, Hh - hc - hw, w, hw); }
   }
+  h.fillStyle = '#b8c2ce'; h.fillRect(0, Hh - Math.max(1, Math.round(dpr)), Wd, Math.max(1, Math.round(dpr)));
 }
-new ResizeObserver(fitAxis).observe(axis);
-document.fonts && document.fonts.ready.then(fitAxis);
-function placeMarker(){ marker.style.left = `calc(${S.i / N * 100}% - 3px)`; marker.style.width = `calc(${100 / N}% + 5px)`; }
-const idxFromX = x => { const r = strip.getBoundingClientRect(); return Math.max(0, Math.min(N - 1, Math.floor((x - r.left) / r.width * N))); };
+MSTART.forEach((d, m) => { const s = document.createElement('span'); s.dataset.full = MONTHS_S[m]; s.dataset.ini = MONTHS[m][0].toUpperCase(); s.textContent = s.dataset.full; s.style.left = `${d / ND * 100}%`; axis.appendChild(s); });
+function fitAxis(){ const w = axis.clientWidth / 12; [...axis.children].forEach(s => s.textContent = w < 40 ? s.dataset.ini : s.dataset.full); }
+new ResizeObserver(() => { drawStrip(); fitAxis(); }).observe(track);
+function placeMarker(){ marker.style.left = `calc(${S.d / ND * 100}% - 3px)`; marker.style.width = `calc(${100 / ND}% + 6px)`; }
+const idxFromX = x => { const r = cvS.getBoundingClientRect(); return clamp(Math.floor((x - r.left) / r.width * ND), 0, ND - 1); };
 let dragging = false;
-track.addEventListener('pointerdown', e => { dragging = true; track.setPointerCapture(e.pointerId); pause(); setTime(idxFromX(e.clientX), {fast: true}); scrub.focus({preventScroll: true}); });
+track.addEventListener('pointerdown', e => { dragging = true; track.setPointerCapture(e.pointerId); pause(); setT(idxFromX(e.clientX), S.h, {fast: true}); scrub.focus({preventScroll: true}); });
 track.addEventListener('pointermove', e => {
-  const i = idxFromX(e.clientX);
-  if (dragging && i !== S.i) setTime(i, {fast: true});
-  const n = NET[i], r = strip.getBoundingClientRect();
-  ttip.innerHTML = `<strong>${shortTxt(i)}</strong> · moyenne ${fmt(n.mean)} °C · ${n.neg ? n.neg + ' capteur' + (n.neg > 1 ? 's' : '') + ' sous 1 °C' : 'aucun capteur sous 1 °C'}`;
-  const x = (i + .5) / N * r.width; ttip.style.left = `${Math.max(150, Math.min(r.width - 150, x))}px`; ttip.classList.add('on');
-  hoverline.style.left = `${i / N * 100}%`; hoverline.style.width = `${100 / N}%`; hoverline.style.opacity = 1;
+  const d = idxFromX(e.clientX);
+  if (dragging && d !== S.d) setT(d, S.h, {fast: true});
+  const n = NETD[d], r = cvS.getBoundingClientRect(), parts = [];
+  if (n.nc) parts.push(`${n.nc} sous 1 °C`); if (n.nh) parts.push(`${n.nh} au-dessus de 19 °C`);
+  ttip.innerHTML = `<strong>${dMed(d)}</strong> · moyenne ${fmt(n.mean)} °C · ${parts.length ? 'capteurs : ' + parts.join(', ') : 'aucun capteur hors seuil'}`;
+  const x = (d + .5) / ND * r.width; ttip.style.left = `${clamp(x, 170, r.width - 170)}px`; ttip.classList.add('on');
+  hoverline.style.left = `calc(${d / ND * 100}% - 1px)`; hoverline.style.width = `calc(${100 / ND}% + 2px)`; hoverline.style.opacity = 1;
 });
 track.addEventListener('pointerup', () => dragging = false);
 track.addEventListener('pointerleave', () => { ttip.classList.remove('on'); hoverline.style.opacity = 0; });
-scrub.addEventListener('input', () => { pause(); setTime(+scrub.value, {fast: true}); });
+scrub.addEventListener('input', () => { pause(); setT(+scrub.value, S.h, {fast: true}); });
+
+/* heures du jour affiché */
+const hoursEl = $('#hours'), hAll = $('#h-all');
+for (let k = 0; k < 24; k++){ const b = document.createElement('button'); b.type = 'button'; b.textContent = String(k).padStart(2, '0'); b.setAttribute('aria-label', `${hh(k)} UTC`); b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', () => { pause(); setT(S.d, k); }); hoursEl.appendChild(b); }
+hAll.addEventListener('click', () => { pause(); setT(S.d, null); });
 
 /* ---------- lecture ---------- */
 let timer = null;
 const playBtn = $('#play');
-function play(){ if (S.i >= N - 1) setTime(0); S.playing = true; playBtn.setAttribute('aria-pressed', 'true'); playBtn.setAttribute('aria-label', 'Mettre en pause'); loop(); }
+const stepMs = () => (S.h === null ? STEP_DAY : STEP_HOUR)[S.speed];
+function step(dir){
+  if (S.h === null){ const d = S.d + dir; if (d < 0 || d >= ND) return false; setT(d, null); return true; }
+  const k = S.d * 24 + S.h + dir; if (k < 0 || k >= NH) return false; setT(Math.floor(k / 24), k % 24); return true;
+}
+function play(){ if (S.h === null ? S.d >= ND - 1 : kNow() >= NH - 1) setT(0, S.h === null ? null : 0); S.playing = true; playBtn.setAttribute('aria-pressed', 'true'); playBtn.setAttribute('aria-label', 'Mettre en pause'); loop(); }
 function pause(){ S.playing = false; clearTimeout(timer); playBtn.setAttribute('aria-pressed', 'false'); playBtn.setAttribute('aria-label', 'Lancer la lecture'); }
-function loop(){ clearTimeout(timer); timer = setTimeout(() => { if (!S.playing) return; if (S.i < N - 1){ setTime(S.i + 1); loop(); } else pause(); }, STEP_MS[S.speed]); }
+function loop(){ clearTimeout(timer); timer = setTimeout(() => { if (!S.playing) return; if (step(1)) loop(); else pause(); }, stepMs()); }
 playBtn.addEventListener('click', () => S.playing ? pause() : play());
-$('#prev').addEventListener('click', () => { pause(); setTime(S.i - 1); });
-$('#next').addEventListener('click', () => { pause(); setTime(S.i + 1); });
+$('#prev').addEventListener('click', () => { pause(); step(-1); });
+$('#next').addEventListener('click', () => { pause(); step(1); });
 document.querySelectorAll('.speed button').forEach(b => b.addEventListener('click', () => { S.speed = +b.dataset.speed; document.querySelectorAll('.speed button').forEach(x => x.setAttribute('aria-pressed', x === b)); if (S.playing) loop(); }));
 document.addEventListener('keydown', e => {
-  if (e.target.closest('input:not(#scrub),select,textarea,[contenteditable],.maplibregl-canvas,#method') || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.target === scrub && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End')) return;
-  if (e.key === ' ' && !e.target.closest('button,tr')){ e.preventDefault(); S.playing ? pause() : play(); }
-  else if (e.key === 'ArrowRight'){ e.preventDefault(); pause(); setTime(S.i + 1); }
-  else if (e.key === 'ArrowLeft'){ e.preventDefault(); pause(); setTime(S.i - 1); }
-  else if (e.key === 'Home'){ pause(); setTime(0); } else if (e.key === 'End'){ pause(); setTime(N - 1); }
+  const t = e.target instanceof Element ? e.target : document.body;
+  if (t.closest('input:not(#scrub),select,textarea,[contenteditable],.maplibregl-canvas,#method') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (t === scrub && (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End')) return;
+  if (e.key === ' ' && !t.closest('button,tr')){ e.preventDefault(); S.playing ? pause() : play(); }
+  else if (e.key === 'ArrowRight'){ e.preventDefault(); pause(); step(1); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); pause(); step(-1); }
+  else if (e.key === 'Home'){ pause(); setT(0, S.h); } else if (e.key === 'End'){ pause(); setT(ND - 1, S.h); }
 });
 
-/* ---------- horodatage (signature : réémission horaire) ---------- */
+/* ---------- horodatage (signature : réémission à chaque pas) ---------- */
 const stamp = $('#stamp');
 function setStamp(txt, dur){
   const old = stamp.querySelector('span:not(.out)');
@@ -736,44 +849,54 @@ function setStamp(txt, dur){
   nu.animate([{transform: 'translateY(70%)', opacity: 0}, {transform: 'translateY(0)', opacity: 1}], o);
 }
 
-/* ---------- mise à jour horaire ---------- */
-let cur = Object.fromEntries(CPTS.map(c => [c, SER[c][S.i]]));
-let tw = null;
-function setTime(i, opt = {}){
-  i = Math.max(0, Math.min(N - 1, i));
-  const changed = i !== S.i; S.i = i;
-  const dur = reduce || opt.instant ? 0 : Math.min(opt.fast ? 220 : 520, STEP_MS[S.speed] * .8);
-  tweenTo(Object.fromEntries(CPTS.map(c => [c, SER[c][i]])), dur);
-  setStamp(stampTxt(i), Math.min(340, STEP_MS[S.speed] * .7));
-  const n = NET[i];
-  $('#tl-time').textContent = shortTxt(i);
-  $('#tl-mean').textContent = `moyenne réseau ${fmt(n.mean)} °C`;
-  scrub.value = i; scrub.setAttribute('aria-valuetext', `${stampTxt(i)}, moyenne ${fmt(n.mean)} °C`);
-  $('#prev').disabled = i === 0; $('#next').disabled = i === N - 1;
+/* ---------- mise à jour ---------- */
+let SN = snap();
+let cur = Object.fromEntries(CPTS.map(c => [c, SN.vals[c].v]));
+let tw = null, lastDay = -1;
+function setT(d, h, opt = {}){
+  d = clamp(d, 0, ND - 1);
+  const changed = d !== S.d || h !== S.h, newDay = d !== lastDay; S.d = d; S.h = h;
+  SN = snap();
+  const dur = reduce || opt.instant ? 0 : Math.min(opt.fast ? 200 : 480, stepMs() * .8);
+  tweenTo(Object.fromEntries(CPTS.map(c => [c, SN.vals[c].v])), dur);
+  setStamp(whenLong(), Math.min(320, stepMs() * .7));
+  const n = SN, hour = S.h !== null;
+  $('#tl-time').textContent = whenShort();
+  $('#tl-mean').textContent = `moyenne du réseau ${fmt(n.mean)} °C`;
+  scrub.value = d; scrub.setAttribute('aria-valuetext', `${whenLong()}, moyenne ${fmt(n.mean)} °C`);
+  $('#prev').disabled = hour ? kNow() === 0 : d === 0; $('#next').disabled = hour ? kNow() === NH - 1 : d === ND - 1;
+  $('#prev').setAttribute('aria-label', hour ? 'Heure précédente' : 'Jour précédent'); $('#next').setAttribute('aria-label', hour ? 'Heure suivante' : 'Jour suivant');
+  hAll.setAttribute('aria-pressed', !hour); [...hoursEl.children].forEach((b, k) => b.setAttribute('aria-pressed', k === S.h));
   placeMarker();
-  $('#net-when').textContent = `à ${hhmm(TP[i])}`;
+  $('#net-when').textContent = hour ? `le ${dPlain(d)} à ${hh(S.h)}` : `le ${dPlain(d)}, moyenne du jour`;
   $('#n-mean').innerHTML = `${fmt(n.mean)}<small>°C</small>`;
   $('#n-min').innerHTML = `${fmt(n.min)}<small>°C</small>`; $('#n-min-w').textContent = $('#n-min-w').title = C[n.cmin].name;
   $('#n-max').innerHTML = `${fmt(n.max)}<small>°C</small>`; $('#n-max-w').textContent = $('#n-max-w').title = C[n.cmax].name;
-  $('#n-neg').innerHTML = `${n.neg}<small>/ ${CPTS.length}</small>`;
+  $('#n-c').innerHTML = `${n.nc}<small>/ ${CPTS.length} capteurs</small>`; $('#n-c').className = n.nc ? 'on-c' : '';
+  $('#n-w').innerHTML = `${n.nh}<small>/ ${CPTS.length} capteurs</small>`; $('#n-w').className = n.nh ? 'on-w' : '';
+  $('#n-c-w').textContent = $('#n-w-w').textContent = hour ? 'à cette heure' : 'dans la journée';
   for (const c of CPTS){
-    const v = SER[c][i], r = rowRefs[c], h = C[c].cumNeg[i];
-    r.sw.style.background = tcol(v); r.val.textContent = fmt(v); r.val.classList.toggle('neg', v < SEUIL);
-    r.h.textContent = h ? `${h} h` : '0 h'; r.h.classList.toggle('on', v < SEUIL);
+    const s = SN.vals[c], r = rowRefs[c], o = C[c], jc = o.cumC[d], jw = o.cumH[d];
+    r.sw.style.background = tcol(s.v); r.val.textContent = fmt(s.v); r.val.className = 'r-val' + (s.cold ? ' neg' : s.hot ? ' hot' : '');
+    r.c.textContent = jc; r.c.className = 'r-c' + (s.cold ? ' on' : jc ? '' : ' z');
+    r.w.textContent = jw; r.w.className = 'r-w' + (s.hot ? ' on' : jw ? '' : ' z');
   }
   for (const b of BASINS){
-    const neg = b.members.filter(c => SER[c][i] < SEUIL).length, ref = basinRefs[b.id], st = neg ? 'gel' : 'ok';
-    const bm = basinMean(b, i);
-    ref.fig.innerHTML = `<small>moy.</small>${fmt(bm)} °C`; ref.fig.classList.toggle('neg', bm < SEUIL);
-    ref.state.innerHTML = neg ? `<span class="state gel"><svg class="ic"><use href="#i-snow"/></svg>&lt; 1 °C · ${neg}/${b.members.length}</span>` : `<span class="state"><svg class="ic"><use href="#i-thermo"/></svg>≥ 1 °C</span>`;
-    if (ref.last && ref.last !== st && changed && !reduce)
-      ref.el.animate([{boxShadow: '0 0 0 3px rgba(42,120,214,.55)', backgroundColor: st === 'gel' ? '#e4eefb' : '#fff6ef'}, {boxShadow: '0 0 0 3px rgba(42,120,214,0)', backgroundColor: '#ffffff'}], {duration: 1100, easing: 'cubic-bezier(.16,1,.3,1)'});
+    const nc = b.members.filter(c => SN.vals[c].cold).length, nh = b.members.filter(c => SN.vals[c].hot).length, ref = basinRefs[b.id];
+    const st = nc ? 'gel' : nh ? 'chaud' : 'ok', bm = b.members.reduce((a, c) => a + SN.vals[c].v, 0) / b.members.length;
+    ref.fig.innerHTML = `<small>moy.</small>${fmt(bm)} °C`;
+    ref.state.innerHTML = nc ? `<span class="state gel"><svg class="ic"><use href="#i-snow"/></svg>&lt; 1 °C · ${nc}/${b.members.length}</span>`
+      : nh ? `<span class="state chaud"><svg class="ic"><use href="#i-sun"/></svg>&gt; 19 °C · ${nh}/${b.members.length}</span>`
+      : `<span class="state"><svg class="ic"><use href="#i-thermo"/></svg>1 à 19 °C</span>`;
+    if (ref.last && ref.last !== st && changed && !reduce && stepMs() >= 300)
+      ref.el.animate([{boxShadow: '0 0 0 3px rgba(42,120,214,.5)', backgroundColor: st === 'gel' ? '#e4eefb' : st === 'chaud' ? '#fbebe3' : '#f4f7fb'}, {boxShadow: '0 0 0 3px rgba(42,120,214,0)', backgroundColor: '#ffffff'}], {duration: 1100, easing: 'cubic-bezier(.16,1,.3,1)'});
     ref.last = st;
   }
-  applyBasins();
-  const lo = (Math.max(R0, n.min) - R0) / (R1 - R0) * 100, hi = (Math.min(R1, n.max) - R0) / (R1 - R0) * 100;
+  applyFlags();
+  const lo = (clamp(n.min, R0, R1) - R0) / (R1 - R0) * 100, hi = (clamp(n.max, R0, R1) - R0) / (R1 - R0) * 100;
   $('#lg-range').style.left = `${lo}%`; $('#lg-range').style.width = `${Math.max(.8, hi - lo)}%`;
-  $('#lg-range-t').textContent = `À ${hhmm(TP[i])} : de ${fmt(n.min)} à ${fmt(n.max)} °C sur le réseau`;
+  $('#lg-range-t').textContent = `${hour ? `À ${hh(S.h)}` : `Le ${dPlain(d)}`} : de ${fmt(n.min)} à ${fmt(n.max)} °C sur le réseau`;
+  if (newDay){ lastDay = d; drawDay(); }
   updateFollowed();
   updateLabels();
   saveHash();
@@ -781,83 +904,175 @@ function setTime(i, opt = {}){
 function tweenTo(target, dur){
   cancelAnimationFrame(tw);
   const from = {...cur}, t0 = performance.now();
-  const step = now => {
+  const stepF = now => {
     const u = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - u, 3);
     for (const c of CPTS) cur[c] = from[c] + (target[c] - from[c]) * e;
     applyTemps();
-    if (u < 1) tw = requestAnimationFrame(step);
+    if (u < 1) tw = requestAnimationFrame(stepF);
   };
-  tw = requestAnimationFrame(step);
+  tw = requestAnimationFrame(stepF);
 }
 
-/* ---------- cours d'eau suivi + courbe ---------- */
-const svg = $('#chart-svg'), ctip = $('#ctip');
-let CH = null;
-function drawChart(){
-  const o = C[S.sel], W = svg.clientWidth || 300, H = matchMedia('(max-width:1100px) and (min-width:861px)').matches ? 140 : 176, m = {l: 28, r: 6, t: 20, b: 22};
-  svg.setAttribute('height', H);
-  const yMin = 0, yMax = 7, X = i => m.l + (i + .5) * (W - m.l - m.r) / N, Y = v => m.t + (yMax - v) / (yMax - yMin) * (H - m.t - m.b), bw = (W - m.l - m.r) / N;
-  CH = {X, Y, m, W, H, bw};
-  let g = '';
-  let lastEnd = -Infinity;
-  for (const [a, b] of o.runs){
-    const x0 = X(a) - bw / 2, txt = `${b - a + 1} h`;
-    g += `<rect x="${x0}" y="${m.t}" width="${(b - a + 1) * bw}" height="${H - m.t - m.b}" fill="#e4eefb" stroke="#9fc0ea" stroke-width="1"/>`;
-    if (x0 >= lastEnd + 6 && x0 + 8 * txt.length <= W){ g += `<text x="${x0}" y="${m.t - 6}" style="fill:#123f7a;font-weight:600">${txt}</text>`; lastEnd = x0 + 8 * txt.length; }
+/* ---------- courbes ---------- */
+function renderChart(svg, tip, cfg){
+  const W = svg.clientWidth || 300, H = cfg.H, m = {l: 26, r: 26, t: 18, b: 20};
+  const n = cfg.n, iw = W - m.l - m.r, bw = iw / n, ih = H - m.t - m.b;
+  const X = i => m.l + (i + .5) * bw;
+  const Y = v => m.t + (cfg.yMax - clamp(v, cfg.yMin, cfg.yMax)) / (cfg.yMax - cfg.yMin) * ih;
+  const P = (i, v) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`;
+  svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let g = '', lastEnd = -Infinity;
+  for (const w of cfg.washes || []){
+    const x0 = m.l + w.a * bw, ww = Math.max(1, (w.b - w.a + 1) * bw), cl = w.kind === 'c' ? ['#e4eefb', '#9fc0ea', INK_C] : ['#fbebe3', '#ebb59e', INK_W];
+    g += `<rect x="${x0.toFixed(1)}" y="${m.t}" width="${ww.toFixed(1)}" height="${ih}" fill="${cl[0]}"${cfg.washEdge ? ` stroke="${cl[1]}" stroke-width="1"` : ''}/>`;
+    const tw = 7 * w.label.length + 4;
+    if (ww >= 6 && x0 >= lastEnd + 4 && x0 + tw <= W){ g += `<text x="${x0.toFixed(1)}" y="${m.t - 5}" style="fill:${cl[2]};font-weight:600">${w.label}</text>`; lastEnd = x0 + tw; }
   }
-  for (const v of [0, 2, 4, 6]) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 0 ? '#8d99a6' : '#e6eaef'}" stroke-width="1"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
-  g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(SEUIL)}" y2="${Y(SEUIL)}" stroke="#123f7a" stroke-width="1" stroke-dasharray="3 3"/><text x="${m.l - 6}" y="${Y(SEUIL) + 4}" text-anchor="end" style="fill:#123f7a;font-weight:600">1</text>`;
-  TP.forEach((p, i) => { if (p.hh === 0) g += `<line x1="${X(i) - bw / 2}" x2="${X(i) - bw / 2}" y1="${H - m.b}" y2="${H - m.b + 5}" stroke="#8d99a6"/><text x="${X(i) - bw / 2 + 3}" y="${H - 5}">${dayTxt(i)}</text>`; });
-  g += `<text x="${m.l}" y="${H - 5}">${dayTxt(0)}</text>`;
-  const band = NET.map((n, i) => `${X(i)},${Y(n.max)}`).join(' ') + ' ' + NET.map((n, i) => `${X(i)},${Y(n.min)}`).reverse().join(' ');
-  g += `<polygon points="${band}" fill="#dde3ea" opacity=".85"/>`;
-  /* incertitude du modèle : ±ERR autour du cours d'eau suivi, plancher à 0 °C */
-  const hi = o.s.map((v, i) => `${X(i)},${Y(Math.min(yMax, v + ERR))}`), lo = o.s.map((v, i) => `${X(i)},${Y(Math.max(0, v - ERR))}`);
-  g += `<polygon points="${hi.join(' ')} ${lo.slice().reverse().join(' ')}" fill="#0c1b2e" fill-opacity=".09"/>`;
-  g += `<polyline points="${hi.join(' ')}" fill="none" stroke="#0c1b2e" stroke-opacity=".4" stroke-width="1"/><polyline points="${lo.join(' ')}" fill="none" stroke="#0c1b2e" stroke-opacity=".4" stroke-width="1"/>`;
-  g += `<polyline points="${o.s.map((v, i) => `${X(i)},${Y(v)}`).join(' ')}" fill="none" stroke="#0c1b2e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
-  g += `<line id="c-cur" y1="${m.t}" y2="${H - m.b}" stroke="#0c1b2e" stroke-width="1"/><line id="c-hov" y1="${m.t}" y2="${H - m.b}" stroke="#8d99a6" stroke-width="1" opacity="0"/><circle id="c-dot" r="5" stroke="#fff" stroke-width="2"/>`;
-  g += `<rect id="c-hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent" style="cursor:pointer"/>`;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
-  const hit = svg.querySelector('#c-hit');
-  const idx = e => { const r = svg.getBoundingClientRect(); return Math.max(0, Math.min(N - 1, Math.floor((e.clientX - r.left - m.l) / bw))); };
-  hit.addEventListener('pointermove', e => { const i = idx(e), v = o.s[i], n = NET[i], hv = svg.querySelector('#c-hov');
-    hv.setAttribute('x1', X(i)); hv.setAttribute('x2', X(i)); hv.setAttribute('opacity', 1);
-    ctip.innerHTML = `<strong>${shortTxt(i)}</strong><div class="t-row"><span>${o.name}</span><strong>${fmt(v)} ± ${fmt(ERR)} °C</strong></div><div class="t-row"><span>Réseau</span><span>${fmt(n.min)} → ${fmt(n.max)} °C</span></div>`;
-    const x = X(i); ctip.style.left = `${x > W / 2 ? x - ctip.offsetWidth - 10 : x + 10}px`; ctip.style.top = '4px'; ctip.classList.add('on'); });
-  hit.addEventListener('pointerleave', () => { ctip.classList.remove('on'); svg.querySelector('#c-hov').setAttribute('opacity', 0); });
-  hit.addEventListener('click', e => { pause(); setTime(idx(e)); });
-  updateChartCursor();
+  for (const v of cfg.ticks) g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === cfg.yMin ? '#8d99a6' : '#e6eaef'}"/><text x="${m.l - 5}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  for (const t of [[FROID, INK_C], [CHAUD, INK_W]]) if (t[0] > cfg.yMin && t[0] < cfg.yMax)
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(t[0])}" y2="${Y(t[0])}" stroke="${t[1]}" stroke-dasharray="3 3"/><text x="${W - m.r + 4}" y="${Y(t[0]) + 4}" style="fill:${t[1]};font-weight:600">${t[0]}</text>`;
+  for (const x of cfg.xt) g += `<line x1="${m.l + x.i * bw}" x2="${m.l + x.i * bw}" y1="${H - m.b}" y2="${H - m.b + 4}" stroke="#8d99a6"/><text x="${m.l + x.i * bw + 2}" y="${H - 5}">${x.label}</text>`;
+  for (const b of cfg.bands || []){
+    const hi = [], lo = []; for (let i = 0; i < n; i++){ hi.push(P(i, b.hi[i])); lo.push(P(i, b.lo[i])); }
+    g += `<polygon points="${hi.join(' ')} ${lo.reverse().join(' ')}" fill="${b.fill}" fill-opacity="${b.op}"/>`;
+    if (b.edge) g += `<polyline points="${hi.join(' ')}" fill="none" stroke="#0c1b2e" stroke-opacity=".35"/><polyline points="${lo.join(' ')}" fill="none" stroke="#0c1b2e" stroke-opacity=".35"/>`;
+  }
+  for (const L of cfg.lines){
+    let seg = [];
+    const flush = () => { if (seg.length > 1) g += `<polyline points="${seg.join(' ')}" fill="none" stroke="${L.color}" stroke-width="${L.w}" stroke-linejoin="round" stroke-linecap="round"/>`; else if (seg.length) { const [x, y] = seg[0].split(','); g += `<circle cx="${x}" cy="${y}" r="${L.w}" fill="${L.color}"/>`; } seg = []; };
+    for (let i = 0; i < n; i++){ const v = L.v[i]; if (Number.isFinite(v)) seg.push(P(i, v)); else flush(); }
+    flush();
+  }
+  g += `<line class="c-cur" y1="${m.t}" y2="${H - m.b}" stroke="#0c1b2e" opacity="0"/><line class="c-hov" y1="${m.t}" y2="${H - m.b}" stroke="#8d99a6" opacity="0"/><circle class="c-dot" r="4.5" stroke="#fff" stroke-width="2" opacity="0"/>`;
+  g += `<rect class="c-hit" x="${m.l}" y="0" width="${iw}" height="${H}" fill="transparent" style="cursor:pointer"/>`;
+  svg.innerHTML = g;
+  const hit = svg.querySelector('.c-hit'), hov = svg.querySelector('.c-hov'), curL = svg.querySelector('.c-cur'), dot = svg.querySelector('.c-dot');
+  const idx = e => { const r = svg.getBoundingClientRect(); return clamp(Math.floor((e.clientX - r.left - m.l) / bw), 0, n - 1); };
+  hit.addEventListener('pointermove', e => { const i = idx(e), x = X(i);
+    hov.setAttribute('x1', x); hov.setAttribute('x2', x); hov.setAttribute('opacity', 1);
+    tip.innerHTML = cfg.tip(i); tip.style.left = `${x > W / 2 ? x - tip.offsetWidth - 10 : x + 10}px`; tip.style.top = '4px'; tip.classList.add('on'); });
+  hit.addEventListener('pointerleave', () => { tip.classList.remove('on'); hov.setAttribute('opacity', 0); });
+  hit.addEventListener('click', e => cfg.click(idx(e)));
+  return {cursor(i, v){
+    if (i === null){ curL.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); return; }
+    const x = X(i); curL.setAttribute('x1', x); curL.setAttribute('x2', x); curL.setAttribute('opacity', 1);
+    if (Number.isFinite(v)){ dot.setAttribute('cx', x); dot.setAttribute('cy', Y(v)); dot.setAttribute('fill', tcol(v)); dot.setAttribute('opacity', 1); } else dot.setAttribute('opacity', 0);
+  }};
 }
-$('#k-err').textContent = `Incertitude ±${fmt(ERR)} °C`;
-function updateChartCursor(){ if (!CH) return; const o = C[S.sel], v = o.s[S.i], x = CH.X(S.i);
-  const c = svg.querySelector('#c-cur'), d = svg.querySelector('#c-dot'); if (!c) return;
-  c.setAttribute('x1', x); c.setAttribute('x2', x); d.setAttribute('cx', x); d.setAttribute('cy', CH.Y(v)); d.setAttribute('fill', tcol(v)); }
-function episodes(r){
-  if (!r.length) return 'aucun épisode';
-  const [a, z] = r.reduce((x, y) => (y[1] - y[0] > x[1] - x[0] ? y : x));
-  const span = `${dayTxt(a)} ${hhmm(TP[a])} → ${TP[z].D !== TP[a].D ? dayTxt(z) + ' ' : ''}${hhmm(TP[z])}`;
-  return r.length === 1 ? span : `${r.length} épisodes, le plus long : ${z - a + 1} h`;
+const small = () => matchMedia('(max-width:1100px) and (min-width:861px)').matches;
+const svgY = $('#cy-svg'), svgD = $('#cd-svg'), tipY = $('#cy-tip'), tipD = $('#cd-tip');
+let CY = null, CDD = null;
+const MONTH_XT = () => { const w = (svgY.clientWidth - 52) / 12; return MSTART.map((d, k) => ({i: d, label: w < 30 ? MONTHS[k][0].toUpperCase() : MONTHS_S[k].replace('.', '')})); };
+const kRow = (label, val) => `<div class="t-row"><span>${label}</span><strong>${val}</strong></div>`;
+const kRowL = (label, val) => `<div class="t-row"><span>${label}</span><span>${val}</span></div>`;
+const KEY = {
+  line: l => `<span><i style="background:#0c1b2e;height:2px"></i>${l}</span>`,
+  mes: `<span><i style="background:${COL_MES};height:2px"></i>Mesure Hub'Eau</span>`,
+  band: e => `<span><i class="k-band"></i>Incertitude ±${fmt(e)} °C</span>`,
+  net: `<span><i style="background:#dde3ea"></i>Étendue des 18 capteurs</span>`,
+  c: `<span><i style="background:var(--cold-wash);border:1px solid var(--cold-line)"></i>Jours &lt; 1 °C</span>`,
+  w: `<span><i style="background:var(--warm-wash);border:1px solid var(--warm-line)"></i>Jours &gt; 19 °C</span>`
+};
+function drawYear(){
+  const H = small() ? 124 : 150, xt = MONTH_XT(), ticks = [0, 5, 10, 15, 20, 25], click = i => { pause(); setT(i, S.h); };
+  if (isSt()){
+    const s = ST[S.sel], hi = Array.from(s.dEst, v => v + s.err), lo = Array.from(s.dEst, v => Math.max(0, v - s.err));
+    CY = renderChart(svgY, tipY, {n: ND, H, yMin: 0, yMax: 25, ticks, xt, click,
+      bands: [{lo, hi, fill: '#0c1b2e', op: .09, edge: true}],
+      lines: [{v: s.dEst, color: '#0c1b2e', w: 1.6}, {v: s.dMes, color: COL_MES, w: 2}],
+      tip: i => `<strong>${dMed(i)}</strong>${kRow('Mesure', Number.isFinite(s.dMes[i]) ? fmt(s.dMes[i]) + ' °C' : 'aucune')}${kRowL('Estimation', `${fmt(s.dEst[i])} ± ${fmt(s.err)} °C`)}${Number.isFinite(s.dMes[i]) ? kRowL('Écart', fmtS(s.dEst[i] - s.dMes[i]) + ' °C') : ''}`});
+    $('#cy-cap').textContent = 'moyennes journalières';
+    $('#cy-keys').innerHTML = KEY.mes + KEY.line('Estimation, calée sans la station') + KEY.band(s.err);
+  } else {
+    const o = C[S.sel], hi = Array.from(o.dMean, v => v + o.err), lo = Array.from(o.dMean, v => Math.max(0, v - o.err));
+    const washes = [...o.runsC.map(([a, b]) => ({a, b, kind: 'c', label: `${b - a + 1} j`})), ...o.runsH.map(([a, b]) => ({a, b, kind: 'w', label: `${b - a + 1} j`}))].sort((x, y) => x.a - y.a);
+    CY = renderChart(svgY, tipY, {n: ND, H, yMin: 0, yMax: 25, ticks, xt, click, washes,
+      bands: [{lo: NETD.map(x => x.min), hi: NETD.map(x => x.max), fill: '#dde3ea', op: .85}, {lo, hi, fill: '#0c1b2e', op: .09, edge: true}],
+      lines: [{v: o.dMean, color: '#0c1b2e', w: 1.6}],
+      tip: i => `<strong>${dMed(i)}</strong>${kRow(o.name, `${fmt(o.dMean[i])} ± ${fmt(o.err)} °C`)}${kRowL('Minimum · maximum', `${fmt(o.dMin[i])} · ${fmt(o.dMax[i])} °C`)}${kRowL('Réseau', `${fmt(NETD[i].min)} → ${fmt(NETD[i].max)} °C`)}`});
+    $('#cy-cap').textContent = 'moyenne journalière modélisée';
+    $('#cy-keys').innerHTML = KEY.line('Moyenne du jour') + KEY.band(o.err) + KEY.net + (o.runsC.length ? KEY.c : '') + (o.runsH.length ? KEY.w : '');
+  }
+  updateCursors();
 }
+function drawDay(){
+  const H = small() ? 100 : 112, d = S.d, a = d * 24, st = isSt(), o = st ? ST[S.sel] : C[S.sel];
+  const est = Array.from((st ? o.est : o.h).subarray(a, a + 24)), mes = st ? Array.from(o.mes.subarray(a, a + 24)) : null;
+  const hi = est.map(v => v + o.err), lo = est.map(v => Math.max(0, v - o.err));
+  const all = [...hi, ...lo, ...(mes || []).filter(Number.isFinite)];
+  let y0 = Math.floor(Math.min(...all) - .5), y1 = Math.ceil(Math.max(...all) + .5);
+  if (y1 - y0 < 6){ const c = (y0 + y1) / 2; y0 = Math.floor(c - 3); y1 = y0 + 6; }
+  if (y0 < 0){ y1 -= y0; y0 = 0; }
+  const stp = y1 - y0 > 12 ? 5 : 2, ticks = []; for (let v = Math.ceil(y0 / stp) * stp; v <= y1; v += stp) ticks.push(v);
+  const washes = st ? [] : [...runs(est.map(v => v < FROID)).map(([p, q]) => ({a: p, b: q, kind: 'c', label: `${q - p + 1} h`})), ...runs(est.map(v => v > CHAUD)).map(([p, q]) => ({a: p, b: q, kind: 'w', label: `${q - p + 1} h`}))];
+  const lines = [{v: est, color: '#0c1b2e', w: 2}]; if (mes) lines.push({v: mes, color: COL_MES, w: 2});
+  CDD = renderChart(svgD, tipD, {n: 24, H, yMin: y0, yMax: y1, ticks, washes, washEdge: true, lines,
+    xt: [0, 6, 12, 18].map(i => ({i, label: hh(i)})),
+    bands: [{lo, hi, fill: '#0c1b2e', op: .09, edge: true}],
+    click: i => { pause(); setT(S.d, i); },
+    tip: i => `<strong>${dMed(d)} · ${hh(i)}</strong>` + (st ? kRow('Mesure', Number.isFinite(mes[i]) ? fmt(mes[i]) + ' °C' : 'aucune') + kRowL('Estimation', `${fmt(est[i])} ± ${fmt(o.err)} °C`) : kRow(o.name, `${fmt(est[i])} ± ${fmt(o.err)} °C`))});
+  $('#cd-title').textContent = `Le ${dPlain(d)}, heure par heure`;
+  updateCursors();
+}
+function updateCursors(){
+  const st = isSt(), o = st ? ST[S.sel] : C[S.sel];
+  if (CY){ const v = st ? (Number.isFinite(o.dMes[S.d]) ? o.dMes[S.d] : o.dEst[S.d]) : o.dMean[S.d]; CY.cursor(S.d, v); }
+  if (CDD){ if (S.h === null) CDD.cursor(null); else { const k = kNow(), v = st ? (Number.isFinite(o.mes[k]) ? o.mes[k] : o.est[k]) : o.h[k]; CDD.cursor(S.h, v); } }
+}
+
+/* ---------- panneau suivi ---------- */
+const pill = (cold, hot) => cold ? `<span class="state gel" title="Eau sous 1 °C : formation de glace possible"><svg class="ic"><use href="#i-snow"/></svg>Proche du gel</span>`
+  : hot ? `<span class="state chaud" title="Eau au-dessus de 19 °C : stress thermique pour la truite fario"><svg class="ic"><use href="#i-sun"/></svg>Stress thermique</span>`
+  : `<span class="state"><svg class="ic"><use href="#i-thermo"/></svg>Entre 1 et 19 °C</span>`;
+const span = (a, b) => a === b ? `le ${dShort(a)}` : `du ${dShort(a)} au ${dShort(b)}`;
 function updateFollowed(){
-  const o = C[S.sel], v = o.s[S.i], prev = S.i ? o.s[S.i - 1] : null, b = BASINS.find(x => x.id === o.basin);
-  $('#f-name').textContent = o.name;
-  $('#f-meta').textContent = `${b.short} · ${fmt(o.length / 1000)} km · capteur ${o.cpt.replace('_', ' ')}`;
-  $('#f-val').innerHTML = `${fmt(v)}<small>°C</small>`;
-  $('#f-sw').style.background = tcol(v);
-  $('#f-state').innerHTML = v < SEUIL ? `<span class="state gel" title="Eau sous 1 °C : formation de glace possible"><svg class="ic"><use href="#i-snow"/></svg>Proche du gel</span>` : `<span class="state"><svg class="ic"><use href="#i-thermo"/></svg>≥ 1 °C</span>`;
-  $('#f-delta').textContent = prev === null ? 'Première heure de la série' : `${fmtS(v - prev)} °C en 1 h`;
-  $('#f-delta').title = prev === null ? '' : `Variation entre ${hhmm(TP[S.i - 1])} et ${hhmm(TP[S.i])}`;
-  const negH = o.cumNeg[N - 1];
-  $('#f-stats').innerHTML = `<div><dt>Minimum</dt><dd>${fmt(o.min)} °C<small>${shortTxt(o.iMin)}</small></dd></div><div><dt>Maximum</dt><dd>${fmt(o.max)} °C<small>${shortTxt(o.iMax)}</small></dd></div><div><dt>Moyenne sur 55 h</dt><dd>${fmt(o.mean)} °C<small>écart au réseau ${fmtS(o.mean - NET.reduce((a, n) => a + n.mean, 0) / N)} °C</small></dd></div><div><dt>Sous 1 °C</dt><dd>${negH} h<small>${episodes(o.runs)}</small></dd></div>`;
-  updateChartCursor(); moreCue();
-  moreCue();
+  const hour = S.h !== null, k = kNow();
+  if (isSt()){
+    const s = ST[S.sel], now = stNow(s), has = Number.isFinite(now.mes), v = has ? now.mes : now.est;
+    $('#f-kind').textContent = `Station de mesure Hub'Eau · ${s.code}`;
+    $('#f-name').textContent = s.name;
+    $('#f-meta').textContent = `${nfr(s.alt)} m · mesures non qualifiées · estimation calée sans cette station`;
+    $('#f-val').innerHTML = `${fmt(v)}<small>°C</small>`;
+    $('#f-sw').style.background = tcol(v);
+    $('#f-state').innerHTML = has ? pill(now.min < FROID, now.max > CHAUD) : `<span class="state">Pas de mesure</span>`;
+    $('#f-delta').textContent = has ? `mesure${hour ? '' : ' moyenne du jour'} · estimé ${fmt(now.est)} °C (${fmtS(Math.round(now.est * 10) / 10 - Math.round(now.mes * 10) / 10)})` : `estimation ${hour ? 'à cette heure' : 'moyenne du jour'}, aucune mesure`;
+    $('#f-h').textContent = 'Mesure et estimation en 2023';
+    const a = s.days[0], z = s.days[s.days.length - 1];
+    $('#f-stats').innerHTML = `<div><dt>Jours de mesure</dt><dd>${s.days.length} j<small>${nfr(s.hours)} h, ${span(a, z)}</small></dd></div>`
+      + `<div><dt>Écart journalier</dt><dd>${fmt(s.val.ecart_journalier_c)} °C<small>moyenne quadratique, sur ${s.val.jours} jours</small></dd></div>`
+      + `<div><dt>Biais</dt><dd>${fmtS(s.val.biais_c)} °C<small>estimation ${s.val.biais_c > 0 ? 'plus chaude' : 'plus froide'} que la mesure</small></dd></div>`
+      + `<div><dt>Jours &gt; 19 °C</dt><dd${s.hotM ? ' class="w"' : ''}>${s.hotM} <em>mesurés</em> · ${s.hotE} <em>estimés</em><small>max. mesuré ${fmt(s.maxM)} °C, estimé ${fmt(s.maxE)} °C</small></dd></div>`;
+  } else {
+    const o = C[S.sel], s = SN.vals[S.sel], b = BASINS.find(x => x.id === o.basin), v = s.v;
+    $('#f-kind').textContent = `Cours d'eau suivi · capteur ${o.cpt.replace('Cpt_', '')}`;
+    $('#f-name').textContent = o.name;
+    $('#f-meta').textContent = `${b.short} · ${fmt(o.length / 1000)} km · ${nfr(o.alt)} m d'altitude`;
+    $('#f-val').innerHTML = `${fmt(v)}<small>°C</small>`;
+    $('#f-sw').style.background = tcol(v);
+    $('#f-state').innerHTML = pill(s.cold, s.hot);
+    if (hour){ const prev = k ? o.h[k - 1] : null; $('#f-delta').textContent = prev === null ? 'première heure de l\'année' : `${fmtS(v - prev)} °C en 1 h · ±${fmt(o.err)} °C`; }
+    else $('#f-delta').textContent = `moyenne du jour · min ${fmt(o.dMin[S.d])}, max ${fmt(o.dMax[S.d])} °C`;
+    $('#f-h').textContent = 'Bilan 2023';
+    const nC = o.cumC[ND - 1], nH = o.cumH[ND - 1], lc = nC && longest(o.runsC), lh = nH && longest(o.runsH);
+    const ep = (r, l) => r.length === 1 ? span(l[0], l[1]) : `${r.length} épisodes, le plus long ${l[1] - l[0] + 1} j (${span(l[0], l[1])})`;
+    $('#f-stats').innerHTML = `<div><dt>Jours sous 1 °C</dt><dd${nC ? ' class="c"' : ''}>${nC} j<small>${nC ? ep(o.runsC, lc) : 'jamais sous 1 °C'}</small></dd></div>`
+      + `<div><dt>Jours au-dessus de 19 °C</dt><dd${nH ? ' class="w"' : ''}>${nH ? `<em>au moins</em> ${nH} j` : '0 j'}<small>${nH ? ep(o.runsH, lh) : 'jamais au-dessus selon le modèle'}</small></dd></div>`
+      + `<div><dt>Tmm30j</dt><dd>${fmt(o.tmm.v)} °C<small>30 jours les plus chauds, ${span(o.tmm.a, o.tmm.a + 29)}</small></dd></div>`
+      + `<div><dt>Minimum · maximum</dt><dd>${fmt(o.min)} · ${fmt(o.max)} °C<small>moyenne annuelle ${fmt(o.mean)} °C</small></dd></div>`;
+  }
+  updateCursors(); moreCue();
 }
 const fol = $('#followed');
 function moreCue(){ fol.classList.toggle('more', fol.scrollHeight - fol.scrollTop - fol.clientHeight > 4); }
 fol.addEventListener('scroll', moreCue, {passive: true});
-new ResizeObserver(() => drawChart()).observe($('#chart'));
-new ResizeObserver(moreCue).observe(fol);
+let rsz = 0; new ResizeObserver(() => { cancelAnimationFrame(rsz); rsz = requestAnimationFrame(() => { drawYear(); drawDay(); moreCue(); }); }).observe($('#chart-y'));
+
+/* ---------- table de précision (méthode) ---------- */
+{ const G = [['zone', 'Dans la zone, 2023'], ['voisin', 'Vallées voisines, 2023'], ['alpes', 'Alpes, 2025'], ['janvier', 'Côte d\'Azur, janvier 2025']];
+  $('#m-val tbody').innerHTML = G.map(([g, lab]) => `<tr><th colspan="5" style="text-align:left;padding-top:8px">${lab}</th></tr>` + Object.values(M.validation).filter(v => v.groupe === g && v.calage === 'oui').sort((a, b) => b.jours - a.jours)
+    .map(v => `<tr><td>${v.nom}</td><td>${nfr(v.altitude_m)} m</td><td>${v.jours}</td><td>${fmt(v.ecart_journalier_c)} °C</td><td>${fmtS(v.biais_c)}</td></tr>`).join('')).join('');
+  const br = Object.values(ST).find(s => s.alt < 500);
+  if (br) $('#m-breil').textContent = `À ${br.court}, ${br.hotM} jours mesurés au-dessus de 19 °C contre ${br.hotE} estimés, sur ${br.days.length} jours de mesure.`; }
 
 /* ---------- carte ---------- */
 let map, ready = false;
@@ -896,33 +1111,45 @@ function initMap(style){
     map.addSource('rivers', {type: 'geojson', data: D.rivers});
     map.addSource('sensors', {type: 'geojson', data: D.sensors});
     map.addSource('sensor-labels', {type: 'geojson', data: {type: 'FeatureCollection', features: []}});
+    map.addSource('stations', {type: 'geojson', data: {type: 'FeatureCollection', features: D.stations.features.map(f => ({...f, properties: {...f.properties, court: ST[f.properties.code].court}}))}});
     const before = FIRST_SYM || undefined;
     map.addLayer({id: 'ortho', type: 'raster', source: 'ortho', layout: {visibility: 'none'}, paint: {'raster-saturation': -.35, 'raster-brightness-max': .82, 'raster-contrast': .04}}, before);
     map.addLayer({id: 'shade', type: 'raster', source: 'shade', paint: {'raster-opacity': ['interpolate', ['linear'], ['zoom'], 8, .5, 13, .32], 'raster-contrast': .15}}, before);
     map.addLayer({id: 'mask', type: 'fill', source: 'mask', paint: {'fill-color': '#eef1f5', 'fill-opacity': .58}}, before);
     map.addLayer({id: 'zone-line', type: 'line', source: 'zone', layout: {'line-join': 'round'}, paint: {'line-color': '#0b2e59', 'line-opacity': .9, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1.6, 13, 3]}}, before);
-    const FRZ = ['coalesce', ['feature-state', 'frz'], 0];
-    map.addLayer({id: 'basins-fill', type: 'fill', source: 'basins', paint: {'fill-color': ['case', ['>', FRZ, 0], '#2a78d6', '#0b2e59'], 'fill-opacity': ['+', ['case', ['boolean', ['feature-state', 'hover'], false], .065, 0], ['case', ['>', FRZ, 0], ['+', .07, ['*', .11, FRZ]], .035]]}}, before);
+    const FRZ = ['coalesce', ['feature-state', 'frz'], 0], HOT = ['coalesce', ['feature-state', 'hot'], 0];
+    map.addLayer({id: 'basins-fill', type: 'fill', source: 'basins', paint: {
+      'fill-color': ['case', ['>', HOT, 0], '#d9480f', ['>', FRZ, 0], '#2a78d6', '#0b2e59'],
+      'fill-opacity': ['+', ['case', ['boolean', ['feature-state', 'hover'], false], .065, 0], ['case', ['>', HOT, 0], ['+', .06, ['*', .1, HOT]], ['>', FRZ, 0], ['+', .07, ['*', .11, FRZ]], .035]]}}, before);
     map.addLayer({id: 'basins-line', type: 'line', source: 'basins', layout: {'line-join': 'round'}, paint: {'line-color': '#0b2e59', 'line-opacity': .62, 'line-width': ['interpolate', ['linear'], ['zoom'], 8, 1, 13, 2.2]}}, before);
     const W = k => ['interpolate', ['linear'], ['zoom'], 8, 2 + k, 11, 3.4 + k, 14, 6 + k, 17, 9 + k];
     const selOp = ['case', ['boolean', ['feature-state', 'sel'], false], 1, ['boolean', ['feature-state', 'hover'], false], .5, 0];
+    const isOn = key => ['==', ['coalesce', ['feature-state', key], 0], 1];
+    map.addLayer({id: 'rivers-heat', type: 'line', source: 'rivers', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#e4572e', 'line-width': W(11), 'line-blur': ['interpolate', ['linear'], ['zoom'], 8, 4, 14, 8], 'line-opacity': ['case', isOn('hot'), .55, 0]}});
     map.addLayer({id: 'rivers-ring', type: 'line', source: 'rivers', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#0c1b2e', 'line-width': W(9), 'line-opacity': selOp}});
     map.addLayer({id: 'rivers-gap', type: 'line', source: 'rivers', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#ffffff', 'line-width': W(5.5), 'line-opacity': selOp}});
-    map.addLayer({id: 'rivers-casing', type: 'line', source: 'rivers', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#0c1b2e', 'line-opacity': .5, 'line-width': W(2.4)}});
+    map.addLayer({id: 'rivers-casing', type: 'line', source: 'rivers', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': '#0c1b2e', 'line-opacity': .55, 'line-width': W(2.4)}});
     map.addLayer({id: 'rivers', type: 'line', source: 'rivers', layout: {'line-cap': 'round', 'line-join': 'round'}, paint: {'line-color': COLOR_EXPR, 'line-width': W(0)}});
-    map.addLayer({id: 'rivers-ice', type: 'line', source: 'rivers', layout: {'line-join': 'round'}, paint: {'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, .9, 11, 1.4, 14, 2.4, 17, 3.6], 'line-dasharray': [1.4, 1.8], 'line-opacity': ['case', ['<', ['coalesce', ['feature-state', 't'], 9], SEUIL], .95, 0]}});
+    map.addLayer({id: 'rivers-ice', type: 'line', source: 'rivers', layout: {'line-join': 'round'}, paint: {'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 8, .9, 11, 1.4, 14, 2.4, 17, 3.6], 'line-dasharray': [1.4, 1.8], 'line-opacity': ['case', isOn('cold'), .95, 0]}});
     map.addLayer({id: 'rivers-hit', type: 'line', source: 'rivers', paint: {'line-color': '#000', 'line-opacity': .01, 'line-width': 18}});
     map.addLayer({id: 'sensors-ring', type: 'circle', source: 'sensors', paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 9, 14, 14], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#0c1b2e', 'circle-stroke-width': 2.5, 'circle-stroke-opacity': selOp}});
     map.addLayer({id: 'sensors', type: 'circle', source: 'sensors', paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 4.5, 14, 8], 'circle-color': COLOR_EXPR, 'circle-stroke-color': '#ffffff', 'circle-stroke-width': 2}});
     map.addLayer({id: 'sensors-hit', type: 'circle', source: 'sensors', paint: {'circle-radius': 14, 'circle-color': '#000', 'circle-opacity': .01}});
+    /* stations Hub'Eau : anneau sombre, cœur à la couleur de la mesure (gris sans mesure) */
+    map.addLayer({id: 'stations-ring', type: 'circle', source: 'stations', paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 11.5, 14, 16], 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': '#0c1b2e', 'circle-stroke-width': 2.5, 'circle-stroke-opacity': selOp}});
+    map.addLayer({id: 'stations', type: 'circle', source: 'stations', paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 7, 14, 10], 'circle-color': '#ffffff', 'circle-stroke-color': '#0c1b2e', 'circle-stroke-width': 2.2}});
+    map.addLayer({id: 'stations-core', type: 'circle', source: 'stations', paint: {'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 3.2, 14, 4.8], 'circle-color': ['case', isOn('m'), COLOR_EXPR, '#b8c2ce']}});
+    map.addLayer({id: 'stations-hit', type: 'circle', source: 'stations', paint: {'circle-radius': 16, 'circle-color': '#000', 'circle-opacity': .01}});
+    map.addLayer({id: 'stations-label', type: 'symbol', source: 'stations', layout: {'text-field': ['concat', 'Station · ', ['get', 'court']], 'text-font': ['Source Sans Pro Semibold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 8, 11, 13, 13], 'text-variable-anchor': ['bottom', 'top', 'left', 'right'], 'text-radial-offset': 1.1, 'text-padding': 2}, paint: {'text-color': '#0c1b2e', 'text-halo-color': '#ffffff', 'text-halo-width': 1.8}});
     map.addLayer({id: 'sensor-labels', type: 'symbol', source: 'sensor-labels', layout: {'text-field': ['step', ['zoom'], ['get', 'v'], 11.5, ['format', ['get', 'v'], {}, '\n', {}, ['get', 'n'], {'font-scale': .82, 'text-font': ['literal', ['Source Sans Pro Regular']]}]], 'text-font': ['Source Sans Pro Semibold'], 'text-size': ['interpolate', ['linear'], ['zoom'], 8, 11.5, 13, 14], 'text-variable-anchor': ['left', 'right', 'top', 'bottom', 'top-left', 'top-right', 'bottom-left', 'bottom-right'], 'text-radial-offset': .85, 'text-justify': 'auto', 'text-padding': 3}, paint: {'text-color': '#0c1b2e', 'text-halo-color': '#ffffff', 'text-halo-width': 1.8}});
-    /* noms des bassins : placés avant les valeurs, jamais en surimpression */
+    /* noms des bassins : placés après les valeurs, jamais en surimpression */
     map.addLayer({id: 'basin-labels', type: 'symbol', source: 'basin-labels', layout: {'text-field': ['get', 'name'], 'text-font': ['Source Sans Pro Bold'], 'text-transform': 'uppercase', 'text-letter-spacing': .1, 'text-size': ['interpolate', ['linear'], ['zoom'], 8, 9.5, 10, 11, 12, 13.5], 'text-max-width': 7, 'text-variable-anchor': ['center', 'top', 'bottom', 'left', 'right', 'top-left', 'top-right', 'bottom-left', 'bottom-right'], 'text-radial-offset': .7, 'text-allow-overlap': false, 'text-padding': 1}, paint: {'text-color': '#0b2e59', 'text-opacity': .78, 'text-halo-color': 'rgba(255,255,255,.85)', 'text-halo-width': 1.6}});
-    /* les pastilles des capteurs réservent leur place en premier : aucune étiquette ne se pose dessus */
+    /* les pastilles des capteurs et des stations réservent leur place en premier : aucune étiquette ne se pose dessus */
     if (!map.hasImage('blk')) map.addImage('blk', {width: 20, height: 20, data: new Uint8Array(20 * 20 * 4)});
     map.addLayer({id: 'sensor-block', type: 'symbol', source: 'sensors', layout: {'icon-image': 'blk', 'icon-size': ['interpolate', ['linear'], ['zoom'], 8, .7, 14, 1.1], 'icon-allow-overlap': true, 'icon-ignore-placement': false, 'icon-padding': 1}});
+    map.addLayer({id: 'station-block', type: 'symbol', source: 'stations', layout: {'icon-image': 'blk', 'icon-size': ['interpolate', ['linear'], ['zoom'], 8, .9, 14, 1.2], 'icon-allow-overlap': true, 'icon-ignore-placement': false, 'icon-padding': 1}});
     ready = true;
-    applyTemps(); applySel(); updateLabels(); applyBasins(); bindMap();
+    applyTemps(); applyFlags(); applySel(); updateLabels(); bindMap();
     if (innerWidth <= 860){ const at = document.querySelector('.maplibregl-ctrl-attrib'); if (at) at.classList.remove('maplibregl-compact-show'); }
   });
 }
@@ -931,7 +1158,7 @@ function fitPad(){
   if (mob) return {top: 56, bottom: 44, left: 36, right: 36};
   /* panneau en surcouche : la zone se cale à droite du panneau, au-dessus de la légende */
   if (overlay) return {top: 60, left: Math.round($('#followed').getBoundingClientRect().right - mr.left + 24), right: 60, bottom: document.querySelector('.legend').offsetHeight + 24};
-  return {top: 36, bottom: 36, left: 36, right: Math.min(318, w * .36)};
+  return {top: 36, bottom: 36, left: 36, right: Math.min(324, w * .36)};
 }
 function maskOf(g){
   const signed = r => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j][0] - r[i][0]) * (r[j][1] + r[i][1]); return s; };
@@ -945,45 +1172,58 @@ function applyTemps(){
   if (!ready) return;
   for (const c of CPTS){ const o = C[c], v = cur[c]; for (const id of o.riverIds) map.setFeatureState({source: 'rivers', id}, {t: v}); map.setFeatureState({source: 'sensors', id: o.sensorId}, {t: v}); }
 }
-function applyBasins(){
+function applyFlags(){
   if (!ready) return;
-  for (const b of BASINS) map.setFeatureState({source: 'basins', id: b.fid}, {frz: b.members.filter(c => SER[c][S.i] < SEUIL).length / b.members.length});
+  for (const c of CPTS){ const s = SN.vals[c]; for (const id of C[c].riverIds) map.setFeatureState({source: 'rivers', id}, {cold: +s.cold, hot: +s.hot}); }
+  for (const b of BASINS){ const n = b.members.length; map.setFeatureState({source: 'basins', id: b.fid}, {frz: b.members.filter(c => SN.vals[c].cold).length / n, hot: b.members.filter(c => SN.vals[c].hot).length / n}); }
+  for (const s of Object.values(ST)){ const now = stNow(s); map.setFeatureState({source: 'stations', id: s.fid}, {t: Number.isFinite(now.mes) ? now.mes : 10, m: +Number.isFinite(now.mes)}); }
 }
 function applySel(){
   if (!ready) return;
   for (const c of CPTS){ const o = C[c], st = {sel: c === S.sel, hover: c === S.hover}; for (const id of o.riverIds) map.setFeatureState({source: 'rivers', id}, st); map.setFeatureState({source: 'sensors', id: o.sensorId}, st); }
+  for (const s of Object.values(ST)) map.setFeatureState({source: 'stations', id: s.fid}, {sel: s.code === S.sel, hover: s.code === S.hover});
 }
 function updateLabels(){
   if (!ready) return;
-  map.getSource('sensor-labels').setData({type: 'FeatureCollection', features: CPTS.map(c => ({type: 'Feature', properties: {v: `${fmt(SER[c][S.i])} °C`, n: C[c].name}, geometry: {type: 'Point', coordinates: C[c].lnglat}}))});
+  map.getSource('sensor-labels').setData({type: 'FeatureCollection', features: CPTS.map(c => ({type: 'Feature', properties: {v: `${fmt(SN.vals[c].v)} °C`, n: C[c].name}, geometry: {type: 'Point', coordinates: C[c].lnglat}}))});
 }
 function select(c, fly){
   S.sel = c; applySel();
   document.querySelectorAll('.rows tr').forEach(tr => tr.classList.toggle('is-sel', tr.dataset.cpt === c));
-  drawChart(); updateFollowed(); saveHash();
-  if (fly && map){ const b = [[180, 90], [-180, -90]]; C[c].riverIds.forEach(id => D.rivers.features[id].geometry.coordinates.forEach(([x, y]) => { b[0][0] = Math.min(b[0][0], x); b[0][1] = Math.min(b[0][1], y); b[1][0] = Math.max(b[1][0], x); b[1][1] = Math.max(b[1][1], y); }));
-    const vb = map.getBounds(); if (!(vb.contains(b[0]) && vb.contains(b[1]))) fitTo(b); }
+  drawYear(); drawDay(); updateFollowed(); saveHash();
+  if (!fly || !map) return;
+  if (ST[c]){ if (!map.getBounds().contains(ST[c].lnglat)) map.easeTo({center: ST[c].lnglat, duration: reduce ? 0 : 900}); return; }
+  const b = [[180, 90], [-180, -90]]; C[c].riverIds.forEach(id => { const g = D.rivers.features[id].geometry; (g.type === 'LineString' ? [g.coordinates] : g.coordinates).forEach(l => l.forEach(([x, y]) => { b[0][0] = Math.min(b[0][0], x); b[0][1] = Math.min(b[0][1], y); b[1][0] = Math.max(b[1][0], x); b[1][1] = Math.max(b[1][1], y); })); });
+  const vb = map.getBounds(); if (!(vb.contains(b[0]) && vb.contains(b[1]))) fitTo(b);
 }
 function setHover(c){
   if (S.hover === c) return; S.hover = c; applySel();
-  document.querySelectorAll('.basin').forEach(el => el.classList.toggle('is-hover', !!c && el.dataset.basin === (C[c] || {}).basin));
+  document.querySelectorAll('.basin').forEach(el => el.classList.toggle('is-hover', !!c && !!C[c] && el.dataset.basin === C[c].basin));
 }
 let basinHover = null;
 function setBasinHover(fid, on){ if (!ready) return; if (basinHover !== null) map.setFeatureState({source: 'basins', id: basinHover}, {hover: false}); basinHover = on ? fid : null; if (on) map.setFeatureState({source: 'basins', id: fid}, {hover: true}); }
 function bindMap(){
   const tip = $('#tip');
-  const show = (e, c) => {
-    const o = C[c], v = SER[c][S.i], b = BASINS.find(x => x.id === o.basin);
-    tip.innerHTML = `<b>${o.name}</b><div class="t-row"><span>${shortTxt(S.i)}</span><strong>${fmt(v)} °C</strong></div><div class="t-row"><span>${b.short} · ${o.cpt.replace('_', ' ')}</span><span>${fmt(o.length / 1000)} km</span></div><div class="t-row"><span>Cumul sous 1 °C à cette heure</span><span>${o.cumNeg[S.i]} h</span></div>`;
-    const W = $('#map').clientWidth, x = e.point.x, y = e.point.y;
-    tip.style.left = `${Math.min(x + 14, W - 270)}px`; tip.style.top = `${Math.max(8, y - 90)}px`; tip.classList.add('on');
+  const place = e => { const W = $('#map').clientWidth; tip.style.left = `${Math.min(e.point.x + 14, W - 290)}px`; tip.style.top = `${Math.max(8, e.point.y - 100)}px`; tip.classList.add('on'); };
+  const showC = (e, c) => {
+    const o = C[c], s = SN.vals[c], b = BASINS.find(x => x.id === o.basin);
+    tip.innerHTML = `<b>${o.name}</b>${kRow(whenShort(), `${fmt(s.v)} °C`)}${kRowL(`${b.short} · ${o.cpt.replace('_', ' ')}`, `${nfr(o.alt)} m`)}${kRowL('Jours &lt; 1 °C depuis le 1er janv.', o.cumC[S.d])}${kRowL('Jours &gt; 19 °C depuis le 1er janv.', o.cumH[S.d])}`;
+    place(e);
+  };
+  const showS = (e, code) => {
+    const s = ST[code], now = stNow(s);
+    tip.innerHTML = `<b>${s.name}</b>${kRowL(`Station Hub'Eau · ${nfr(s.alt)} m`, whenShort())}${kRow('Mesure', Number.isFinite(now.mes) ? fmt(now.mes) + ' °C' : 'aucune')}${kRowL('Estimation', fmt(now.est) + ' °C')}`;
+    place(e);
   };
   const cptOf = e => { const f = e.features && e.features[0]; if (!f) return null; return f.layer.id === 'sensors-hit' ? f.properties.nom : f.properties.capteur; };
   for (const id of ['rivers-hit', 'sensors-hit']){
-    map.on('mousemove', id, e => { const c = cptOf(e); if (!c) return; map.getCanvas().style.cursor = 'pointer'; setHover(c); show(e, c); });
+    map.on('mousemove', id, e => { if (map.queryRenderedFeatures(e.point, {layers: ['stations-hit']}).length) return; const c = cptOf(e); if (!c) return; map.getCanvas().style.cursor = 'pointer'; setHover(c); showC(e, c); });
     map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; setHover(null); tip.classList.remove('on'); });
-    map.on('click', id, e => { const c = cptOf(e); if (c) select(c, false); });
+    map.on('click', id, e => { if (map.queryRenderedFeatures(e.point, {layers: ['stations-hit']}).length) return; const c = cptOf(e); if (c) select(c, false); });
   }
+  map.on('mousemove', 'stations-hit', e => { const f = e.features[0]; if (!f) return; map.getCanvas().style.cursor = 'pointer'; setHover(f.properties.code); showS(e, f.properties.code); });
+  map.on('mouseleave', 'stations-hit', () => { map.getCanvas().style.cursor = ''; setHover(null); tip.classList.remove('on'); });
+  map.on('click', 'stations-hit', e => { const f = e.features[0]; if (f) select(f.properties.code, false); });
   map.on('mousemove', 'basins-fill', e => { const f = e.features[0]; if (f && basinHover !== f.id) setBasinHover(f.id, true); });
   map.on('mouseleave', 'basins-fill', () => setBasinHover(null, false));
   map.on('rotate', () => { $('#compass').style.transform = `rotate(${-map.getBearing()}deg)`; });
@@ -1001,7 +1241,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
   map.setLayoutProperty('ortho', 'visibility', photo ? 'visible' : 'none');
   map.setLayoutProperty('shade', 'visibility', !photo && $('#o-relief').checked ? 'visible' : 'none');
   $('#o-relief').disabled = photo;
-  map.setPaintProperty('rivers-casing', 'line-color', photo ? '#ffffff' : '#0c1b2e'); map.setPaintProperty('rivers-casing', 'line-opacity', photo ? .9 : .5);
+  map.setPaintProperty('rivers-casing', 'line-color', photo ? '#ffffff' : '#0c1b2e'); map.setPaintProperty('rivers-casing', 'line-opacity', photo ? .9 : .55);
   map.setPaintProperty('basins-line', 'line-color', photo ? '#ffffff' : '#0b2e59'); map.setPaintProperty('basins-line', 'line-opacity', photo ? .85 : .62);
   map.setPaintProperty('mask', 'fill-color', photo ? '#0b1a2c' : '#eef1f5'); map.setPaintProperty('mask', 'fill-opacity', photo ? .5 : .58);
   map.setPaintProperty('zone-line', 'line-color', photo ? '#ffffff' : '#0b2e59');
@@ -1010,6 +1250,7 @@ document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click'
 $('#o-relief').addEventListener('change', e => ready && map.setLayoutProperty('shade', 'visibility', e.target.checked ? 'visible' : 'none'));
 $('#o-basins').addEventListener('change', e => ready && ['basins-fill', 'basins-line', 'basin-labels', 'zone-line'].forEach(id => map.setLayoutProperty(id, 'visibility', e.target.checked ? 'visible' : 'none')));
 $('#o-labels').addEventListener('change', e => ready && map.setLayoutProperty('sensor-labels', 'visibility', e.target.checked ? 'visible' : 'none'));
+$('#o-stations').addEventListener('change', e => ready && ['stations-ring', 'stations', 'stations-core', 'stations-hit', 'stations-label', 'station-block'].forEach(id => map.setLayoutProperty(id, 'visibility', e.target.checked ? 'visible' : 'none')));
 $('#o-3d').addEventListener('change', e => {
   if (!ready) return;
   if (e.target.checked){ map.setTerrain({source: 'dem', exaggeration: 1.35}); map.easeTo({pitch: 58, bearing: -18, duration: reduce ? 0 : 1200}); }
@@ -1023,8 +1264,8 @@ $('#tag-sim').addEventListener('click', () => requestAnimationFrame(() => { cons
 
 /* ---------- départ ---------- */
 document.querySelectorAll('.rows tr').forEach(tr => tr.classList.toggle('is-sel', tr.dataset.cpt === S.sel));
-setTime(S.i, {instant: true});
-drawChart();
+drawYear();
+setT(S.d, S.h, {instant: true});
 })();
 </script>
 </body>

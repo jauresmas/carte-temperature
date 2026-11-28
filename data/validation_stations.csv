@@ -1,0 +1,20 @@
+code,nom,groupe,altitude_m,jours,calage,ecart_journalier_c,ecart_horaire_c,biais_c,max_mesure_c,max_estime_c,jours_sup19_mesure,jours_sup19_estime
+06700075,Bévéra à Moulinet,zone,1042,228,oui,0.98,1.07,0.73,16.9,17.5,0,0
+06700070,Roya à Breil,zone,158,15,oui,1.41,1.86,-0.43,24.8,20.5,10,5
+06212100,Vésubie à Utelle,voisin,152,145,oui,2.42,2.73,1.85,25.8,22.0,76,73
+06210850,Tinée à Tournefort,voisin,216,82,oui,1.68,2.54,-0.93,27.8,21.0,71,46
+06152180,Ubaye au Lauzet,alpes,881,362,oui,1.07,1.29,0.29,23.9,18.5,16,0
+06151900,Ubaye à St-Paul,alpes,1454,271,oui,1.16,1.54,-0.07,16.2,15.5,0,0
+06157750,Bès à Barles,alpes,1003,348,oui,1.39,1.61,-1.05,19.7,17.5,4,0
+06160500,Verdon à Castellane,alpes,648,363,oui,1.26,1.47,-0.39,21.1,19.5,27,8
+06159930,Verdon à Colmars,alpes,1214,161,oui,1.61,2.0,-0.29,22.6,15.8,13,0
+06710029,Coulomp à St-Benoît,alpes,532,320,oui,1.29,1.57,0.66,25.5,20.3,43,23
+06161400,Colostre (karst),provence,357,365,non,1.55,1.66,-0.85,20.5,21.8,40,67
+06159385,Asse à Beynes,provence,612,183,non,2.39,2.68,-0.95,28.2,20.0,62,6
+06580300,Jabron à Sisteron,provence,463,257,non,3.08,3.38,-2.55,30.0,20.7,100,16
+06700260,Paillon à Coaraze,janvier,574,25,oui,0.8,1.01,0.14,7.6,8.0,0,0
+06212600,Esteron à Gilette,janvier,141,25,oui,3.24,3.36,3.02,8.1,11.0,0,0
+06210350,Cagne à Cagnes,janvier,14,24,oui,0.89,0.99,0.44,11.6,11.8,0,0
+06700175,Loup à Tourrette,janvier,46,24,oui,0.55,0.67,0.03,11.6,11.8,0,0
+06209970,Brague à Biot,janvier,15,24,oui,0.9,1.12,-0.55,12.1,11.5,0,0
+06208900,Mourachonne à Pégomas,janvier,17,24,oui,3.34,3.37,-3.31,13.7,11.0,0,0

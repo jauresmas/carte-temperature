@@ -17,8 +17,8 @@ Static HTML/CSS/JS, no build step (`index.html` + `data/donnees.js`, opens by do
 
 ## Product Purpose
 
-An interactive web map showing temperature along 22 river reaches in the Roya, Bévéra and Menton coastal basins (Alpes-Maritimes), driven by 18 sensors with hourly readings over 55 hours (2025-01-01 06:00 → 2025-01-03 12:00). A time cursor plays the series back and the river symbology changes with temperature.
-Success means a reader understands, without explanation: (1) where and when the water gets close to freezing (below 1 °C), (2) the contrasts between basins and between upstream and downstream, (3) how temperatures evolve over the 55 hours (day/night cycle, trend).
+An interactive web map showing water temperature along 22 river reaches in the Roya, Bévéra and Menton coastal basins (Alpes-Maritimes), driven by 18 sensors, day by day and hour by hour over the whole year 2023 (365 days, 8,760 hours). A year timeline plays the series back day by day; any day can be opened hour by hour. The river symbology follows a diverging cold/neutral/warm scale.
+Success means a reader understands, without explanation: (1) where and when the water gets close to freezing (below 1 °C) and where and when it exceeds 19 °C (thermal stress for brown trout), (2) the contrasts between basins and between upstream and downstream, (3) the seasonal cycle and its episodes, (4) how far the modelled values can be trusted, by comparing them with the two real measuring stations in the area.
 
 ## Positioning
 
@@ -30,21 +30,22 @@ Data was prepared in QGIS. The river layer was declared EPSG:4326 but its coordi
 
 ## Capabilities and Constraints
 
-- 18 sensors (`Cpt_01`…`Cpt_18`), 55 hourly time steps, modelled values from 0.1 to 5.6 °C (the original exercise values, −4.9 to 10 °C with random hourly jumps, were rejected as physically implausible and kept in `data/origine/`).
+- 18 sensors (`Cpt_01`…`Cpt_18`), 8,760 hourly time steps in 2023, modelled values from 0 to 20.4 °C. The original exercise values (55 hours of January 2025, −4.9 to 10 °C with random hourly jumps) were rejected as physically implausible and kept in `data/origine/`; the January version of the map is tagged `v1-janvier-2025` in Git.
+- Two Hub'Eau stations inside the area measured in 2023: Bévéra at Moulinet (May–December) and Roya at Breil-sur-Roya (15 days, late August–September). They are shown on the map with measured vs estimated curves.
 - 22 reaches / 18 named rivers, each tied to one sensor; 5 BD TOPO catchments.
-- Timestamps are ISO 8601 UTC (the source layer is named "iso8601Z").
+- Timestamps are ISO 8601 UTC; days are UTC days.
 - The basemaps need an internet connection (IGN services). The data is local.
 
 ## Evidence on Hand
 
-- `data/cours_eau_wgs84.geojson`, `data/capteurs_wgs84.geojson`, `data/bassins_versants_wgs84.geojson`, `data/mesures_horaires.csv`, `data/donnees.js`.
-- Sources: IGN BD TOPO (rivers, catchments), user's sensor network, Hub'Eau January water temperatures (Paillon de Contes at Coaraze 2025, Bévéra at Moulinet 2024), Open-Meteo ERA5 hourly air temperature.
-- **The temperatures are modelled**, not measured: water temperature estimated from air temperature, calibrated on two Hub'Eau stations (RMSE about 1.3 °C). The map must say so and must never present them as real measurements.
+- `data/donnees.js`, `data/horaire_2023.js`, `data/temperatures_horaires_2023.csv`, `data/temperatures_journalieres_2023.csv`, `data/temperatures_journalieres_2023.gpkg`, `data/stations_mesure_2023.csv`, `data/validation_stations.csv`, `data/references/`.
+- Sources: IGN BD TOPO (rivers, catchments), user's sensor network, 19 Hub'Eau water temperature stations (Alpes-Maritimes and Alpes-de-Haute-Provence, 2023 and 2025), Open-Meteo ERA5 hourly air temperature.
+- **The temperatures are modelled**, not measured: a Mohseni logistic air-to-water model with an altitude term, calibrated on 16 stations and validated leave-one-station-out (daily RMSE 1.0 °C at Moulinet, 1.4 °C at Breil). Uncertainty shown as ±1.5 °C, ±2.5 °C above 1,500 m. Summer peaks in low valleys are underestimated, so days above 19 °C are a minimum. The map must say so and must never present them as real measurements.
 
 ## Product Principles
 
 1. Truthful values: displayed values are the hourly modelled values. Any visual interpolation must be presented as such.
-2. Three questions answered at a glance: near-freezing water, basins, evolution.
+2. Questions answered at a glance: near-freezing water, water above 19 °C, basins, seasonal evolution, trust in the model.
 3. Every value can be read without hovering (list / table), not only by colour.
 4. The method stays visible to anyone who looks: sources, CRS, how the temperatures were modelled.
 

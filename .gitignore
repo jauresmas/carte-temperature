@@ -1,0 +1,20 @@
+# outils de travail locaux
+.claude/
+.impeccable/
+
+# QGIS : sauvegardes et fichiers auxiliaires
+*.qgz~
+*.qgs~
+*.qgd
+*.gpkg-wal
+*.gpkg-shm
+*.gpkg-journal
+
+# Python
+__pycache__/
+*.pyc
+
+# système
+Thumbs.db
+desktop.ini
+.DS_Store

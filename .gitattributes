@@ -1,0 +1,4 @@
+* text=auto
+*.gpkg binary
+*.qgz binary
+*.png binary
